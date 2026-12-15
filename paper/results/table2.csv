@@ -1,0 +1,5 @@
+﻿Comparison,Δ,95% CI,Wins,Ties,Losses
+Auto. vs. selective,+2.87,"[1.50, 4.26]",175,"1,265",103
+Auto. vs. fixed,+5.60,"[4.10, 7.15]",237,"1,208",98
+Selective vs. fixed,+2.73,"[1.85, 3.63]",101,"1,414",28
+Selective vs. seed,+2.76,"[1.88, 3.67]",102,"1,413",28

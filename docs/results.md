@@ -14,7 +14,7 @@ The eligible set for fixed fusion is the union of the two reranked ten-item list
 
 <p align="center"><img src="../figures/fig2.png" width="690" alt="F minus P starts below zero at rank one and becomes positive from rank two; F minus fixed stays positive"></p>
 
-Each point shows the difference in macro Recall@k, not the absolute recall of a method. At rank one, F trails P. At rank ten, F leads by 2.87 percentage points. A system optimized to present a single citation would therefore face a different choice. First-hit MRR@10 is 0.7383 for F and 0.7389 for P.
+Each point shows the difference in macro Recall@k, not the absolute recall of a method. At rank one the estimate is −0.50 pp (95% CI [−1.76, 0.77]); neither agent has a clear advantage. At rank ten, F leads by 2.87 percentage points. nDCG@10 increases from 0.7045 to 0.7174 (paired Δ +0.0129, 95% CI [0.0028, 0.0229]). First-hit MRR@10 is 0.7383 for F and 0.7389 for P.
 
 | Comparison | Change in R@10 (pp) | 95% paired interval | Better | Equal | Worse |
 |:--|--:|:--:|--:|--:|--:|
@@ -31,23 +31,23 @@ For question *q*, let *G* be its annotated articles, *C* the eligible candidates
 
 - **Attainable recall U** = min(10, |G ∩ C|) / |G|. This is the best result a perfect selector could produce from this set. No observed eligible set contains more than ten positives.
 - **Observed recall R** = |G ∩ T| / |G|.
-- **Ranking loss L** = U − R. This is the share of positives available for selection but absent from the final ten. It does not measure reordering within the top ten.
+- **Ranking shortfall S** = U − R. This is the share of positives available for selection but absent from the final ten. It does not measure reordering within the top ten.
 
 <p align="center"><img src="../figures/fig3.png" width="720" alt="Increase in attainable recall, negative increase in loss and net difference by reference coverage"></p>
 
-| F versus P | ΔU | ΔL | ΔR = ΔU − ΔL |
+| F versus P | ΔU | ΔS | ΔR = ΔU − ΔS |
 |:--|--:|--:|--:|
 | All 1,543 questions | +6.11 | +3.24 | **+2.87** |
 | Incomplete reference coverage, 521 | +16.93 | +4.95 | **+11.97** |
 | Complete reference coverage, 1,022 | +0.59 | +2.36 | **−1.77** |
 
-Numbers are in percentage points and rounded independently. The figure plots **−ΔL** to show its contribution. This is an accounting identity, not a causal estimate of the effect of any particular tool.
+Numbers are in percentage points and rounded independently. The figure plots **−ΔS** to show its contribution. This is an accounting identity, not a causal estimate of the effect of any particular tool.
 
 ## 4. Follow each annotated pair
 
 <p align="center"><img src="../figures/fig4.png" width="720" alt="Three-by-three transition matrices for all 2,717 question-article pairs"></p>
 
-Rows show P on the left and E12 on the right. Columns always show F. **Out** means not retrieved, **Below** means retrieved but omitted from the top ten, and **Hit** means selected. Each matrix sums to 2,717, not 1,543.
+Rows show P on the left and E12 on the right. Columns always show F. **Out** means not retrieved, **Miss** means retrieved but omitted from the top ten, and **Hit** means selected. Each matrix sums to 2,717, not 1,543.
 
 | F versus P | Added hits | Lost hits | Net pairs | Contribution to macro R@10 |
 |:--|--:|--:|--:|--:|
@@ -57,15 +57,32 @@ Rows show P on the left and E12 on the right. Columns always show F. **Out** mea
 
 The 92 additional pairs do not translate to 92 divided by 2,717. An article on a question with four labels contributes one quarter as much as an article on a single-label question.
 
+[Table V](../paper/results/table5.csv) splits the shared row into 1,838 pairs inside the selective seed and 140 outside. The F-only/P-only counts are 8/36 inside and 9/9 outside. After weighting, the contributions are −1.04 and +0.12 pp, respectively (−0.91 before rounding the parts). The two subrows are not additional hits. For 15 of the 36 P-only pairs, P never expands the seed, so retention is automatic.
+
+This table partitions the **net gain**, not the **increase in shortfall**. Of the latter 3.24 pp, 71.72% comes from differences in omissions on exclusive pairs and 28.28% from shared pairs. These percentages use unrounded values and are not per-article miss rates.
+
 ### A closer look at 227 questions
 
-F retrieved more annotated candidates than P for 227 questions. Final recall improved on 162, tied on 56 and declined on 9. Of the ties, 31 had no hits under either pipeline, 24 retained the same nonempty set and one exchanged hits without changing the count. For seven of the nine declines, all previous hits were still available to F. One lost a previous hit during search; the last combined search and ranking losses.
+F retrieved more annotated candidates than P for 227 questions. Final recall improved on 162, tied on 56 and declined on 9. Of the ties, 31 had no hits under either pipeline, 24 retained the same nonempty set and one exchanged hits without changing the count. For seven of the nine declines, all previous hits were still available to F. One lost a previous hit during search; the last combined search and selection failures. Among the 65 ties and declines, only one of 81 annotated pairs exclusive to the F pool reached its final ten.
 
 These records identify **where** a hit disappeared, not the model's internal reason. [Question-level audit](../paper/RQ2-227/逐题分解-227.csv) · [575 pair histories](../paper/RQ2-227/逐条去向-575.csv)
 
-## 5. How far down the lexical rankings?
+## 5. Does shortfall vary with the observed pool size?
 
-<p align="center"><img src="../figures/fig5.png" width="670" alt="Hit rates by best original or rewritten BM25 rank, including articles not returned by either query"></p>
+<p align="center"><img src="../figures/fig5.png" width="640" alt="Ranking shortfall and net gain by observed F pool size"></p>
+
+| F candidates | Questions | F shortfall (pp) | P shortfall (pp) | F − P R@10 (pp) |
+|:--|--:|--:|--:|--:|
+| 1–50 | 114 | 1.84 | 0.58 | −1.13 |
+| 51–100 | 554 | 4.34 | 1.93 | +0.31 |
+| 101–150 | 473 | 5.91 | 2.61 | +4.72 |
+| 151–200 | 402 | 8.36 | 3.50 | +5.35 |
+
+Both agents are evaluated on the same questions in each row. Groups use the observed F pool size, not an assigned search depth or P's own pool size. Larger shortfalls coexist with larger recall gains across groups. This is not a controlled intervention. [Question-level data](../paper/results/questions.csv)
+
+## 6. How far down the lexical rankings?
+
+<p align="center"><img src="../figures/fig6.png" width="670" alt="Hit rates by best original or rewritten BM25 rank, including articles not returned by either query"></p>
 
 | Best position in either reference list | Labeled pairs | Fixed hits | Selective hits | Autonomous hits |
 |:--|--:|--:|--:|--:|

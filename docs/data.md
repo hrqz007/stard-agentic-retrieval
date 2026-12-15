@@ -13,7 +13,7 @@ The population is the union of STARD's labeled training and development question
 | Relevant pairs | 2,717 | Question × article |
 | Distinct relevant articles | 1,445 | Article IDs |
 | Bootstrap clusters | 1,536 | Connected components of similar questions |
-| Formal rankings | 9,258 | Six ten-item lists per question |
+| Formal rankings | 9,258 | Six ranked lists per question; three original BM25 lists have fewer than ten positive-score articles |
 | Agent traces | 4,629 | Three decision histories per question |
 
 The full run includes 15 pilot IDs. Rows marked `without_pilot` remove those questions without changing any predictions. This sensitivity check does not create a genuinely held-out benchmark.

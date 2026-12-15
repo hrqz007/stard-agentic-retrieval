@@ -2,24 +2,26 @@
 
 <div align="center">
 
-**[中文介绍](README.zh-CN.md) &nbsp; / &nbsp; [Quick start](#reproduce-the-results) &nbsp; / &nbsp; [Study results](docs/results.md) &nbsp; / &nbsp; [43,932 receipts](evidence/README.md) &nbsp; / &nbsp; [Download](https://github.com/hrqz007/stard-agentic-retrieval/releases/tag/v1.1.0) &nbsp; / &nbsp; [MIT](LICENSE)**
+**[中文介绍](README.zh-CN.md) &nbsp; / &nbsp; [Quick start](#reproduce-the-results) &nbsp; / &nbsp; [Study results](docs/results.md) &nbsp; / &nbsp; [43,932 receipts](evidence/README.md) &nbsp; / &nbsp; [Download](https://github.com/hrqz007/stard-agentic-retrieval/archive/refs/tags/v1.2.0.zip) &nbsp; / &nbsp; [MIT](LICENSE)**
 
 </div>
 
-## Analyzing Recall Gains and Ranking Losses Across Fixed and Agentic Pipelines for Chinese Statute Retrieval
+## From Candidate Discovery to Final Selection: Comparing Fixed and Agentic Pipelines for Chinese Statute Retrieval
 
 A person describing a dispute rarely uses the exact wording of the relevant statute. A retrieval system can search deeper, try different terms, or let an agent decide what to look for next. **When a search finds more relevant articles, how many actually make it into the ten results a reader sees?**
 
-We compare three pipelines on the same labeled Chinese consultations. Autonomous search improves macro Recall@10 over selective search by **2.87 percentage points**. Its candidate sets offer a **6.11-point** increase in attainable recall, but **3.24 points** are lost in the final ranking. The difference is largest on questions where the original and rewritten queries fail to cover all annotated articles.
+We compare three pipelines on the same labeled Chinese consultations. Autonomous search improves macro Recall@10 over selective search by **2.87 percentage points**. Its candidate sets offer a **6.11-point** increase in attainable recall, but **3.24 points** are offset by a larger ranking shortfall. The difference is largest on questions where the original and rewritten queries fail to cover all annotated articles.
 
-**81.07% vs. 78.20%** is a top-ten comparison. At rank one, selective search leads. [See how the cutoff changes the result →](docs/results.md#2-the-metric-depends-on-how-far-the-reader-looks)
+**81.07% vs. 78.20%** is a top-ten comparison. At rank one the interval for the difference includes zero (−0.50 pp, 95% CI [−1.76, 0.77]). [See how the cutoff changes the result →](docs/results.md#2-the-metric-depends-on-how-far-the-reader-looks)
+
+**Reviewers · v1.2.0** &nbsp; [Tables I–VI & Figures 1–6](paper/README.md) · [Table I: including nDCG@10](paper/results/table1.csv) · [Table V: seed membership](paper/results/table5.csv) · [Statistics cited in the text](paper/results/article_analysis.json)
 
 ## Reproduce the results
 
 ```bash
 git clone https://github.com/hrqz007/stard-agentic-retrieval.git
 cd stard-agentic-retrieval
-git checkout v1.1.0
+git checkout v1.2.0
 python -B -S reproduce.py --out generated
 ```
 
@@ -28,7 +30,7 @@ Use CPython 3.12 or 3.13. After cloning, replay runs **offline** using only the 
 | Goal | Entry point |
 |:--|:--|
 | Check the headline numbers | `python -B -S reproduce.py --quick` |
-| Rebuild all six manuscript tables | [Full replay and source verification](docs/reproduce.md) |
+| Rebuild six tables in both languages and all plot data | [Full replay and source verification](docs/reproduce.md) |
 | Audit the original API attempts | `python -B -S scripts/verify_evidence.py` |
 | Read a single question's retrieval history | [Trace format and a working example](docs/data.md#inspect-one-question) |
 | Run a new search policy | [Original experiments](experiments/README.md) · [Prospective rerun](docs/reproduce.md#prospective-rerun) |
@@ -81,7 +83,13 @@ Compared with selective search, autonomous retrieval improves Recall@10 on **175
 
 Coverage is assigned **after retrieval**, using the annotations and the two reference BM25 lists at depth 200. It is not an input to the agent. Searching more broadly also does not guarantee a better first result: P ranks an annotated article first for 1,017 questions, F for 1,006.
 
-[Explore the five figures, loss decomposition and robustness checks →](docs/results.md)
+### How do the agents use candidates they both find?
+
+Of **1,978** annotated question–article pairs available to both agents, 1,838 were already in the selective seed. For these pairs, P alone selected 36 and F alone selected 8. Outside the seed the corresponding counts were 9 and 9. On 15 of the 36 P-only cases the pool never expanded: ten candidates for ten places guarantee selection. [Inspect each pair](paper/results/shared_pairs.csv).
+
+<p align="center"><img src="figures/fig5.png" width="560" alt="Figure 5: ranking shortfall and net recall gain in four observed autonomous pool-size groups"></p>
+
+Both the shortfall and the net recall advantage grow across these groups. The agent chose how far to search; this comparison does not isolate the effect of increasing pool size. [Explore all six figures and the decomposition →](docs/results.md)
 
 ## From traces to requests
 
@@ -105,7 +113,7 @@ The other **28,596** attempts document earlier development and controls. There a
 | [evidence/](evidence/README.md) | Archived request receipts, transmission markers, indexes and research files |
 | [reproduction/](reproduction/) | Original offline release, scoring code, checksums, predictions and traces |
 | [paper/](paper/) | Rebuild scripts for the six tables, paired intervals and plots |
-| [figures/](figures/) | Five high-resolution research figures, in reading order |
+| [figures/](figures/) | Six manuscript figures in English and Chinese |
 | [experiments/](experiments/) | Historical implementations, protocols, controls and numeric results |
 | [archive/](archive/) | Numeric histories recovered from the experiment server and a source hash map |
 | [scripts/](scripts/) | Pinned source fetcher and optional prospective E18 runner |

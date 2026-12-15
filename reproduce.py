@@ -122,15 +122,16 @@ def main():
         run(work, ROOT / "paper/audit_more227.py", REPLAY / "replay", work / "cases")
         for name in ("逐题分解-227.csv", "逐条去向-575.csv"):
             require((work / "cases" / name).read_bytes() == (ROOT / "paper/RQ2-227" / name).read_bytes(), name)
+        from paper.revision import reconstruct, compare
+        results = work / "revised"
+        reconstruct(paper, pair / "analysis", results)
+        compare(results, ROOT / "paper/results")
         if args.out:
-            args.out.mkdir(parents=True)
+            shutil.copytree(results, args.out)
             shutil.copytree(work / "cases", args.out / "RQ2-227")
-            for number, rows in tables.items():
-                with (args.out / f"table{number}.csv").open("x", encoding="utf-8-sig", newline="") as f:
-                    csv.writer(f).writerows(rows)
             for file in [*paper.glob("*.json"), *(pair / "analysis").iterdir()]:
                 shutil.copyfile(file, args.out / file.name)
-    print("PASS: six manuscript tables, figure data and paired analyses match the snapshot.")
+    print("PASS: six revised tables in both languages, six figure inputs and article statistics verified.")
 
 if __name__ == "__main__":
     main()

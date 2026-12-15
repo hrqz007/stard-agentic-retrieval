@@ -7,7 +7,7 @@ There are three different questions a replication can answer. **Replay** checks 
 | Path | Input | Network | Charge |
 |:--|:--|:--|:--|
 | Replay (recommended) | This checkout | None | None |
-| Source verification | Five original STARD files | Only for the initial download | None |
+| Source verification | Five original STARD files | None with bundled source ZIP | None |
 | BM25 and prompt preflight | Pinned data and jieba | Only for setup | None |
 | New E18 decisions | Data, released seeds and an API account | Yes | **Paid** |
 
@@ -16,7 +16,7 @@ There are three different questions a replication can answer. **Replay** checks 
 ```bash
 git clone https://github.com/hrqz007/stard-agentic-retrieval.git
 cd stard-agentic-retrieval
-git checkout v1.1.0
+git checkout v1.2.0
 python --version
 python -B -S reproduce.py --quick
 ```
@@ -41,9 +41,11 @@ The output directory must **not exist**. Omit `--out generated` to verify withou
 2. Match 199 server source paths to their archived bytes. Verify the numeric archive and reconstruct the original and rewritten reference rankings from heads and tails. Check the rank of each annotated pair and the top-ten reciprocal rank fusion.
 3. Run [analyze.py](../experiments/stard_paired_analysis_20261214/analyze.py) on the sealed ZIP and earlier numerical inputs. Compare `counts.csv` and `summaries.json` byte for byte with their references.
 4. Recompute paired intervals, the candidate transitions and figure data. Compare the parsed JSON with the frozen values. Recreate both 227-question case-study CSVs and compare their bytes.
-5. Export `table1.csv` through `table6.csv`, three analysis JSONs, the paired summary and counts, and `RQ2-227/`. See the [table index](../paper/README.md). The six manuscript tables are distinct from the five low-level scoring tables.
+5. Rebuild the [revised results](../paper/README.md) from the rankings, candidate sets and paired analyses. Verify the exact bytes of the six tables in each language, shared-pair records, and all numeric fields in the figure data, text statistics and per-question scores (absolute tolerance 1e-10 for floating-point values). The checked-in [reference outputs](../paper/results/) are for comparison, not inputs to the new calculations.
 
-Expected last line: `PASS: six manuscript tables, figure data and paired analyses match the snapshot.`
+Expected last line: `PASS: six revised tables in both languages, six figure inputs and article statistics verified.`
+
+The six English CSVs are in `generated/`; the Chinese CSVs are in `generated/zh/`. The five low-level scoring tables, intermediate JSONs and the 227-question audit are not additional manuscript tables. The quick check alone does **not** verify the revision.
 
 ## 3. Check all original receipts and source material
 
@@ -68,19 +70,24 @@ On success the verifier prints `formal: 1543 queries, 9258 rankings, 4629 traces
 
 ## 5. Redraw figures
 
-Use a separate Python environment for optional dependencies. From the repository root:
+After step 2, use a separate CPython 3.12 or 3.13 environment. From the repository root, with new output directories:
 
 ```bash
 python -m pip install -r requirements-figures.txt
-mkdir redraw
-cd redraw
-python -B -X utf8 ../paper/plots.py
-cd ..
+python -B -X utf8 paper/plots.py --data generated/figure_data.json --out generated/figures
+python -B -X utf8 paper/plots.py --lang zh --data generated/figure_data.json --out generated/figures-zh
 ```
 
-For the separate bilingual README graphics, return to the repository root and run `python -B -X utf8 scripts/readme_figures.py`. Install Noto Sans SC for the Chinese versions.
+Each run produces six PNGs and six SVGs. Figure 1 is a schematic. Figures 2–6 use the numerical export; omitting `--data` instead renders the checked-in values. The reference fonts are Times New Roman and SimSun. English can use DejaVu Serif; Chinese needs a supported CJK font such as Noto Sans CJK SC. Font files and rendering libraries can change pixels without changing the data. The [English](../figures/) and [Chinese](../figures/zh/) reference PNGs match the original DOCX images. The separate README illustrations are made by `scripts/readme_figures.py`, not by the manuscript plot script.
 
-The paper script reads the checked-in, verified JSON objects and writes five PNGs, SVGs and previews into the working directory. The method diagram is schematic. Different fonts or rendering libraries can change image bytes; the numerical comparison is independent of typography.
+**Optional DOCX verification.** For an unmodified linked Word file, replace the corresponding path below. The files are not part of this public archive. No Word installation, network or third-party packages are required.
+
+```bash
+python -B -S paper/check_docx.py /path/to/English.docx --results generated
+python -B -S paper/check_docx.py /path/to/Chinese.docx --lang zh --results generated
+```
+
+This compares each table body with the export, each embedded PNG byte for byte with the matching reference PNG, and the link target with the release URL. It does not check prose or infer values from PDF pixels. Word recompression or copyediting can change files. To audit statistics reported in prose, see the [field index](../paper/README.md#text-and-row-level-evidence).
 
 ## Prospective rerun
 

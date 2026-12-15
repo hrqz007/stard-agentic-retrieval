@@ -2,17 +2,19 @@
 
 <div align="center">
 
-**[English](README.md) · [复现指南](docs/reproduce.md) · [图表解读](docs/results.md) · [43,932 份原始回执](evidence/README.md) · [下载完整版本](https://github.com/hrqz007/stard-agentic-retrieval/releases/tag/v1.1.0) · [MIT](LICENSE)**
+**[English](README.md) · [复现指南](docs/reproduce.md) · [图表解读](docs/results.md) · [43,932 份原始回执](evidence/README.md) · [下载完整版本](https://github.com/hrqz007/stard-agentic-retrieval/archive/refs/tags/v1.2.0.zip) · [MIT](LICENSE)**
 
 </div>
 
-## 从固定检索到智能体自主检索：中文法条检索中的召回增益与排序损失分析
+## 从候选法条发现到最终选择：中文法条固定检索与智能体检索的比较研究
 
 法律咨询往往用日常语言描述纠纷，用户未必知道该用哪个法律术语搜索。智能体可以改写查询、补充关键词，也可以根据已找到的条文继续检索。但用户最终只看到前十条结果。**多找到的相关法条，有多少真正进入了前十？**
 
-本研究把“检索到了哪些法条”和“最终把哪些法条排在前十”分开考察。与选择性补检相比，自主检索将候选范围内可达到的召回率上限提高了 **6.11 个百分点**，但同时增加了 **3.24 个百分点**的排序损失，最终宏平均 Recall@10 提高 **2.87 个百分点**。
+本研究把“检索到了哪些法条”和“最终把哪些法条排在前十”分开考察。与选择性补检相比，自主检索将候选范围内可达到的召回率上限提高了 **6.11 个百分点**，但同时增加了 **3.24 个百分点**的排序缺口，最终宏平均 Recall@10 提高 **2.87 个百分点**。
 
-前十条的总体召回率从 **78.20% 提高到 81.07%**。但如果用户只看第一条，选择性补检反而略好。[查看不同截断位置的表现](docs/results.md#2-the-metric-depends-on-how-far-the-reader-looks)。
+前十条的总体召回率从 **78.20% 提高到 81.07%**。两者在首位召回率上的差异为 −0.50 个百分点，95% 置信区间为 [−1.76, 0.77]，尚不能判断哪一方有优势。[查看不同截断位置的表现](docs/results.md#2-the-metric-depends-on-how-far-the-reader-looks)。
+
+**审稿复核 · v1.2.0**　[六表六图与正文数字索引](paper/README.md) · [表 I：含 nDCG@10](paper/results/zh/table1.csv) · [表 V：初始列表内外细分](paper/results/zh/table5.csv) · [正文统计量](paper/results/article_analysis.json)
 
 ## 先用一条命令复算
 
@@ -22,7 +24,7 @@
 python -B -S reproduce.py --out generated
 ```
 
-解压后即可断网。无须安装依赖、购买 API 额度或运行本地模型。成功后，终端最后一行以 `PASS:` 开头，`generated` 下生成六张中文 CSV 表格及统计文件。程序不会覆盖已有目录，再次运行请换新目录名，或去掉 `--out generated`。
+解压后即可断网。无须安装依赖、购买 API 额度或运行本地模型。成功后，终端最后一行以 `PASS:` 开头，英文表格和统计文件位于 `generated/`，六张中文表格位于 `generated/zh/`。程序不会覆盖已有目录，再次运行请换新目录名，或去掉 `--out generated`。
 
 只核对主结果，可执行 `python -B -S reproduce.py --quick`。预期看到：
 
@@ -78,9 +80,17 @@ Macro R@10: E12 75.47% | P 78.20% | F 81.07%
 
 自主检索相对选择性补检有 175 题提高、1,265 题持平、103 题下降。总体提高的 95% 配对自助法置信区间为 [1.50, 4.26] 个百分点。但只看第一个结果时，自主检索命中 1,006 题，选择性补检命中 1,017 题。
 
-<p align="center"><img src="figures/fig4.png" width="710" alt="图四：标注法条从未检出、检出未入前十、进入前十三种状态之间的变化"></p>
+<p align="center"><img src="figures/zh/fig4.png" width="710" alt="图四：标注法条从未检出、检出未入前十、进入前十这三种状态之间的变化"></p>
 
-左图按行表示选择性补检、按列表示自主检索。`Out` 表示没检出，`Below` 表示已检出但未入前十，`Hit` 表示进入前十。两者中只有一方检出的法条净增 120 个命中，两方都检出的法条净减 28 个命中，合计净增 92 个标注对。按题平均的变化则是前述 2.87 个百分点，两种计算口径不同。
+左图按行表示选择性补检、按列表示自主检索。“未见”表示不在最终候选集中，“落选”表示在候选集中但未入前十。两者中只有一方检出的法条净增 120 个命中，两方都检出的法条净减 28 个命中，合计净增 92 个标注对。按题平均的变化则是前述 2.87 个百分点，两种计算口径不同。
+
+### 两个智能体都找到的法条，最终选了哪些？
+
+双方共有的 [1,978 个标注对](paper/results/shared_pairs.csv)中，1,838 个在初始列表内。其间仅选择性补检命中的有 36 个，仅自主检索命中的有 8 个。初始列表外双方则各有 9 个。前述 36 个中，有 15 个来自未扩展的初始列表，十选十必然保留。不能把全部差异都归因于提示词。
+
+<p align="center"><img src="figures/zh/fig5.png" width="560" alt="图 5：按自主检索候选集大小分组的排序缺口和净增益"></p>
+
+图 5 按自主检索实际得到的候选集大小分组。排序缺口和净增益随组别一同上升，但各组包含不同的问题，不能据此推断对同一道题扩大候选集就一定更好。
 
 ## 4,629 条轨迹为什么会有 43,932 份回执？
 
@@ -107,7 +117,7 @@ python -B -S scripts/verify_evidence.py
 
 | 我要做什么 | 从这里开始 |
 |:--|:--|
-| 核对论文的六张表和五幅图 | [表格与脚本](paper/README.md) · [图表解读](docs/results.md) |
+| 核对论文的六张表和六幅图 | [表格与脚本](paper/README.md) · [图表解读](docs/results.md) |
 | 核对某一题的结果和候选法条 | [逐题结果](reproduction/replay/tables/per_query.csv) · [读取示例](docs/data.md#inspect-one-question) |
 | 了解正式实验和前期探索的关系 | [实验路线和源码索引](experiments/README.md) |
 | 查看提示词、模型参数和行动限制 | [提示词模板](reproduction/replay/prompts) · [冻结配置](reproduction/replay/protocol.json) |
@@ -118,7 +128,7 @@ python -B -S scripts/verify_evidence.py
 
 使用 STARD 训练集和开发集中共 1,543 道带标注的题，保留原有单条及多条标注，不自行改动法律判断。没有训练模型，也没有把这批题当成独立测试集。15 道先导题的排除分析见主表中 `without_pilot` 的行。
 
-原始咨询文本从 [STARD 指定版本](https://github.com/oneal2000/STARD/tree/bae10e1f358685446c3af4b15e7b94724f83bc9e) 单独获取。原始 API 回执包含模型输出、请求摘要、状态和部分用量或费用信息，部分输出会复述公开数据集的题目。归档不含 HTTP 授权请求头或模型思维过程。编号仍可与上游数据关联，请勿用于识别个人。
+[归档的原始数据](evidence/support/STARD-source.zip)也可从 [STARD 指定版本](https://github.com/oneal2000/STARD/tree/bae10e1f358685446c3af4b15e7b94724f83bc9e) 单独获取。原始 API 回执包含模型输出、请求摘要、状态和部分用量或费用信息，部分输出会复述公开数据集的题目。归档不含 HTTP 授权请求头或模型思维过程。编号仍可与上游数据关联，请勿用于识别个人。
 
 本项目的原创代码及材料使用 [MIT 协议](LICENSE)。STARD 保留原作者 [THUIR 的 MIT 版权声明](reproduction/replay/STARD-LICENSE)。使用时请分别引用[本仓库版本](CITATION.cff)和 [STARD 论文](https://aclanthology.org/2024.findings-emnlp.625/)。
 
