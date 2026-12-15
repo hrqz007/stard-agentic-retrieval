@@ -2,7 +2,7 @@
 
 <div align="center">
 
-**[English](README.md) · [复现指南](docs/reproduce.md) · [图表解读](docs/results.md) · [43,932 份原始回执](evidence/README.md) · [下载完整版本](https://github.com/hrqz007/stard-agentic-retrieval/archive/refs/tags/v1.2.0.zip) · [MIT](LICENSE)**
+**[English](README.md) · [复现指南](docs/reproduce.md) · [图表解读](docs/results.md) · [43,932 份原始回执](evidence/README.md) · [下载完整版本](https://github.com/hrqz007/stard-agentic-retrieval/archive/refs/tags/v1.3.0.zip) · [MIT](LICENSE)**
 
 </div>
 
@@ -14,7 +14,9 @@
 
 前十条的总体召回率从 **78.20% 提高到 81.07%**。两者在首位召回率上的差异为 −0.50 个百分点，95% 置信区间为 [−1.76, 0.77]，尚不能判断哪一方有优势。[查看不同截断位置的表现](docs/results.md#2-the-metric-depends-on-how-far-the-reader-looks)。
 
-**审稿复核 · v1.2.0**　[六表六图与正文数字索引](paper/README.md) · [表 I：含 nDCG@10](paper/results/zh/table1.csv) · [表 V：初始列表内外细分](paper/results/zh/table5.csv) · [正文统计量](paper/results/article_analysis.json)
+**审稿复核 · v1.3.0**　[六表六图与正文数字索引](paper/README.md) · [表 I：含 nDCG@10](paper/results/zh/table1.csv) · [表 V：初始列表内外细分](paper/results/zh/table5.csv) · [正文统计量](paper/results/article_analysis.json)
+
+**本版新增分析**　[表 IV](paper/results/zh/table4.csv) 给出五档深度下两组的配对区间。覆盖不完整组的增益为 7.38 至 12.31 个百分点；覆盖完整组只有在深度 200 时区间不含零。[表 V](paper/results/zh/table5.csv) 将初始列表内的差异按是否补检拆分。图 2、图 5 增加了逐点置信区间。[上版归档](https://github.com/hrqz007/stard-agentic-retrieval/tree/v1.2.0) · [统计实现](paper/uncertainty.py)。
 
 ## 先用一条命令复算
 
@@ -82,15 +84,15 @@ Macro R@10: E12 75.47% | P 78.20% | F 81.07%
 
 <p align="center"><img src="figures/zh/fig4.png" width="710" alt="图四：标注法条从未检出、检出未入前十、进入前十这三种状态之间的变化"></p>
 
-左图按行表示选择性补检、按列表示自主检索。“未见”表示不在最终候选集中，“落选”表示在候选集中但未入前十。两者中只有一方检出的法条净增 120 个命中，两方都检出的法条净减 28 个命中，合计净增 92 个标注对。按题平均的变化则是前述 2.87 个百分点，两种计算口径不同。
+左图按行表示选择性补检、按列表示自主检索。“未入池”表示不在最终候选集中，“落选”表示在候选集中但未入前十。两者中只有一方检出的法条净增 120 个命中，两方都检出的法条净减 28 个命中，合计净增 92 个标注对。按题平均的变化则是前述 2.87 个百分点，两种计算口径不同。
 
 ### 两个智能体都找到的法条，最终选了哪些？
 
-双方共有的 [1,978 个标注对](paper/results/shared_pairs.csv)中，1,838 个在初始列表内。其间仅选择性补检命中的有 36 个，仅自主检索命中的有 8 个。初始列表外双方则各有 9 个。前述 36 个中，有 15 个来自未扩展的初始列表，十选十必然保留。不能把全部差异都归因于提示词。
+双方共有的 [1,978 个标注对](paper/results/shared_pairs.csv)中，1,838 个在初始列表内。其间仅选择性补检命中的有 36 个，仅自主检索命中的有 8 个。初始列表外双方则各有 9 个。前述 36 个中，有 15 个来自未扩展的初始列表，十选十必然保留。按题等权计算，这部分贡献 −0.54 个百分点，占**初始列表内差额**的 51.84%，不是总体差值的 51.84%。不能把全部差异都归因于提示词。
 
 <p align="center"><img src="figures/zh/fig5.png" width="560" alt="图 5：按自主检索候选集大小分组的排序缺口和净增益"></p>
 
-图 5 按自主检索实际得到的候选集大小分组。排序缺口和净增益随组别一同上升，但各组包含不同的问题，不能据此推断对同一道题扩大候选集就一定更好。
+图 5 按自主检索实际得到的候选集大小分组。排序缺口和净增益的点估计随组别一同上升，前两组增益区间均包含零，覆盖不完整的比例从 5.26% 增至 56.22%，但各组包含不同的问题，不能据此推断对同一道题扩大候选集就一定更好。
 
 ## 4,629 条轨迹为什么会有 43,932 份回执？
 

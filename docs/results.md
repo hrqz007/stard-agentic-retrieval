@@ -47,7 +47,7 @@ Numbers are in percentage points and rounded independently. The figure plots **�
 
 <p align="center"><img src="../figures/fig4.png" width="720" alt="Three-by-three transition matrices for all 2,717 question-article pairs"></p>
 
-Rows show P on the left and E12 on the right. Columns always show F. **Out** means not retrieved, **Miss** means retrieved but omitted from the top ten, and **Hit** means selected. Each matrix sums to 2,717, not 1,543.
+Rows show P on the left and E12 on the right. Columns always show F. **Out** means not retrieved, **Omitted** means retrieved but omitted from the top ten, and **Hit** means selected. Each matrix sums to 2,717, not 1,543.
 
 | F versus P | Added hits | Lost hits | Net pairs | Contribution to macro R@10 |
 |:--|--:|--:|--:|--:|
@@ -57,9 +57,11 @@ Rows show P on the left and E12 on the right. Columns always show F. **Out** mea
 
 The 92 additional pairs do not translate to 92 divided by 2,717. An article on a question with four labels contributes one quarter as much as an article on a single-label question.
 
-[Table V](../paper/results/table5.csv) splits the shared row into 1,838 pairs inside the selective seed and 140 outside. The F-only/P-only counts are 8/36 inside and 9/9 outside. After weighting, the contributions are −1.04 and +0.12 pp, respectively (−0.91 before rounding the parts). The two subrows are not additional hits. For 15 of the 36 P-only pairs, P never expands the seed, so retention is automatic.
+[Table V](../paper/results/table5.csv) splits the shared row into 1,838 pairs inside the selective seed and 140 outside. The F-only/P-only counts are 8/36 inside and 9/9 outside. After weighting, the contributions are −1.04 and +0.12 pp, respectively (−0.91 before rounding the parts). The two subrows are not additional hits. For 15 of the 36 P-only pairs, P never expands the seed, so retention is automatic. Across all questions, the no-search and expanded contributions are −0.54 and −0.50 pp. The former is 51.84% of the in-seed contribution before rounding. It does not estimate the effect of forcing expansion.
 
 This table partitions the **net gain**, not the **increase in shortfall**. Of the latter 3.24 pp, 71.72% comes from differences in omissions on exclusive pairs and 28.28% from shared pairs. These percentages use unrounded values and are not per-article miss rates.
+
+F leaves out 102 of 296 exclusive pairs (34.46%) and 97 of 1,978 shared pairs (4.90%). These conditional rates refer to different sets of pairs; they do not compare ranking instructions on identical inputs.
 
 ### A closer look at 227 questions
 
@@ -78,7 +80,7 @@ These records identify **where** a hit disappeared, not the model's internal rea
 | 101–150 | 473 | 5.91 | 2.61 | +4.72 |
 | 151–200 | 402 | 8.36 | 3.50 | +5.35 |
 
-Both agents are evaluated on the same questions in each row. Groups use the observed F pool size, not an assigned search depth or P's own pool size. Larger shortfalls coexist with larger recall gains across groups. This is not a controlled intervention. [Question-level data](../paper/results/questions.csv)
+The paired intervals in row order are [−3.22, 0.73], [−1.32, 1.94], [2.00, 7.42] and [2.04, 8.78] pp. The incomplete shares are 5.26%, 18.41%, 39.53% and 56.22%. Both agents are evaluated on the same questions in each row. Groups use the observed F pool size, not an assigned search depth or P's own pool size. Larger shortfalls coexist with larger recall gains across groups. This is not a controlled intervention. [Question-level data](../paper/results/questions.csv)
 
 ## 6. How far down the lexical rankings?
 
@@ -94,6 +96,8 @@ Both agents are evaluated on the same questions in each row. Groups use the obse
 These are **pair counts**. The figure normalizes each row by its label count. The rightmost group records no match for either reference query, not the absence of a legal answer.
 
 The coverage analysis separately groups questions by whether every positive is covered at reference depths 50, 100, 200, 500 and 1,000, including the fixed RRF top ten in the reference set. At 200 the RRF list already lies in the union. The 1,000 threshold is a post-hoc lookup in stored rankings; the agent was not shown 1,000 articles.
+
+[Table IV](../paper/results/table4.csv) reports F−P pointwise intervals at each depth. All five exclude zero for incomplete coverage. For full coverage the estimates are consistently negative, but only depth 200 excludes zero. Depth 200 also feeds a branch of the selective seed. These exploratory intervals are not adjusted for multiple comparisons.
 
 ## Limits of inference
 

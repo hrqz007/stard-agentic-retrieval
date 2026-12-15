@@ -4,7 +4,7 @@ title: "From Candidate Discovery to Final Selection: Comparing Fixed and Agentic
 type: software
 authors:
   - name: "stard-agentic-retrieval contributors"
-version: "1.2.0"
+version: "1.3.0"
 date-released: "2026-12-15"
 repository-code: "https://github.com/hrqz007/stard-agentic-retrieval"
 license: MIT

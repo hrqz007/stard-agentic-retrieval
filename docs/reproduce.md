@@ -16,7 +16,7 @@ There are three different questions a replication can answer. **Replay** checks 
 ```bash
 git clone https://github.com/hrqz007/stard-agentic-retrieval.git
 cd stard-agentic-retrieval
-git checkout v1.2.0
+git checkout v1.3.0
 python --version
 python -B -S reproduce.py --quick
 ```
@@ -44,6 +44,8 @@ The output directory must **not exist**. Omit `--out generated` to verify withou
 5. Rebuild the [revised results](../paper/README.md) from the rankings, candidate sets and paired analyses. Verify the exact bytes of the six tables in each language, shared-pair records, and all numeric fields in the figure data, text statistics and per-question scores (absolute tolerance 1e-10 for floating-point values). The checked-in [reference outputs](../paper/results/) are for comparison, not inputs to the new calculations.
 
 Expected last line: `PASS: six revised tables in both languages, six figure inputs and article statistics verified.`
+
+The [pointwise interval code](../paper/uncertainty.py) recomputes subgroup membership on stored ranks, not new retrievals. Seed contributions use all questions; conditional means use the selected subgroup on each draw. Output arrays are ordered as estimate, lower, upper. The intervals are exploratory, not simultaneous confidence bands.
 
 The six English CSVs are in `generated/`; the Chinese CSVs are in `generated/zh/`. The five low-level scoring tables, intermediate JSONs and the 227-question audit are not additional manuscript tables. The quick check alone does **not** verify the revision.
 
@@ -86,6 +88,8 @@ Each run produces six PNGs and six SVGs. Figure 1 is a schematic. Figures 2–6 
 python -B -S paper/check_docx.py /path/to/English.docx --results generated
 python -B -S paper/check_docx.py /path/to/Chinese.docx --lang zh --results generated
 ```
+
+For a blinded English DOCX, add `--anonymous` to the first command. This tests for direct repository identifiers and local links in XML rather than requiring the public URL. It is not a guarantee against indirect identification or a check of the binary .doc file.
 
 This compares each table body with the export, each embedded PNG byte for byte with the matching reference PNG, and the link target with the release URL. It does not check prose or infer values from PDF pixels. Word recompression or copyediting can change files. To audit statistics reported in prose, see the [field index](../paper/README.md#text-and-row-level-evidence).
 

@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 REPLAY = ROOT / "reproduction/replay"
 sys.path.insert(0, str(REPLAY))
 from metrics import bootstrap, REPS, SEED
+from paper.uncertainty import analyze
+from schema import PILOT
 
 METHODS = ("E1", "E12", "E12P", "R", "P", "F")
 
@@ -37,14 +39,14 @@ def number(v, signed=False):
     return format(v, "+.2f" if signed else ".2f").replace("-", "−")
 
 
-def make_tables(tables, scores, intervals, shared, zh):
+def make_tables(tables, scores, intervals, shared, extra, breakdown, zh):
     """Translate the unchanged cells of Tables II-IV and VI without re-keying numbers."""
     def labels(en, cn):
         return (cn if zh else en).split("|")
 
     t1 = [labels("Pipeline|R@1|R@5|R@10|nDCG|Hits|Full",
                  "检索流程|R@1|R@5|R@10|nDCG|命中数|全命中")]
-    names = labels("BM25|Fixed|Seed list|Rerank only|Selective|Autonomous",
+    names = labels("BM25 (raw)|Fixed|Seed list|Rerank only|Selective|Autonomous",
                    "原问题 BM25|固定检索|初始列表|仅重排|选择性补检|自主检索")
     for method, name in zip(METHODS, names, strict=True):
         s = scores[method]
@@ -60,10 +62,15 @@ def make_tables(tables, scores, intervals, shared, zh):
                         "自主与补检|自主与固定|补检与固定|补检与初始"))
     t3 = retitle(3, labels("Coverage|N|Fixed|Sel.|Auto.|Δ|95% CI","覆盖情况|题数|固定|补检|自主|Δ|95% 区间"),
                  labels("All|Incomplete|Full","全部|不完整|完整"))
-    t4 = [labels("Depth|N incomplete|N full|vs. selective incomplete|vs. selective full|vs. fixed incomplete|vs. fixed full",
-                 "深度|不完整题数|完整题数|相对补检不完整|相对补检完整|相对固定不完整|相对固定完整")]
-    t4.extend([[r[0].split()[1], *r[1:]] for r in tables["4"][1:]])
-    t5 = [labels("Baseline|Candidates|Gains|Losses|Δ|95% CI","对照|候选类别|新增|减少|贡献|95% 区间")]
+    def estimate(v):
+        avg, lo, hi = v
+        return [number(avg,True),f"[{number(lo)}, {number(hi)}]"]
+    t4 = [labels("Depth|N inc.|Δ inc.|95% CI inc.|N full|Δ full|95% CI full",
+                 "深度|不完整题数|不完整差值|不完整区间|完整题数|完整差值|完整区间")]
+    for d in extra["reference_depth"]:
+        t4.append([f"{d['depth']:,}",f"{d['gap']:,}",*estimate(d["gap_P"]),
+                   f"{d['full']:,}",*estimate(d["full_P"])])
+    t5 = [labels("Baseline|Candidates|Gains|Losses|D(A)|95% CI","对照|候选类别|新增|减少|D(A)|95% 区间")]
     types = labels("Exclusive|Shared|In seed|Outside seed","独有|共有|初始列表内|初始列表外")
     for j, row in enumerate(tables["5"][1:]):
         baseline = labels("Selective|Fixed", "补检|固定")[j//2]
@@ -74,6 +81,12 @@ def make_tables(tables, scores, intervals, shared, zh):
                 avg, lo, hi = intervals[k]
                 t5.append(["",title,str(counts["F_only"]),str(counts["P_only"]),
                            number(avg, True),f"[{number(lo)}, {number(hi)}]"])
+                if k == "in_seed":
+                    for sub, name, key in (("unchanged",labels("No search","未补检"),"seed_no_search"),
+                                           ("expanded",labels("Expanded","已补检"),"seed_expanded")):
+                        split = breakdown[sub]
+                        t5.append(["",name[0],str(split["F_only"]),str(split["P_only"]),
+                                   *estimate(extra[key])])
     t6 = retitle(6, labels("Seed list|N|Search|Rate|Up|Same|Down","初始列表|题数|补检|补检率|提高|不变|降低"),
                  labels("Incomplete|Full|All","不完整|完整|合计"))
     return [t1,t2,t3,t4,t5,t6]
@@ -157,7 +170,7 @@ def reconstruct(folder, paired_dir, output):
                      discounted(ranks[i,"F"],gold[i])-discounted(ranks[i,"P"],gold[i]),
                      100*(recall(i,"F",1)-recall(i,"P",1))])
     write_csv(output/"shared_pairs.csv",pairs)
-    write_csv(output/"questions.csv",rows)
+
 
     # All four contrasts use the identical draw of clusters and the full denominator.
     columns = list(zip(*[row[-4:] for row in rows[1:]]))
@@ -172,15 +185,27 @@ def reconstruct(folder, paired_dir, output):
                          F=100*fmean(r[5] for r in group),P=100*fmean(r[6] for r in group),
                          gain=100*fmean(r[7]-r[8] for r in group)))
     assert sum(r["n"] for r in bins) == len(gold)
-    figs = dict(curves=audit["curves"],breakdown=audit["breakdown"],
+    extra,curve_ci,full = analyze(ROOT,groups,gold,recall,rows[1:],bins,SEED,REPS)
+    assert isclose(extra["seed_no_search"][0]+extra["seed_expanded"][0],intervals["in_seed"][0],abs_tol=1e-10)
+    for d in extra["reference_depth"]:
+        for g, key in (("full","all"),("gap","gap")):
+            ref = paired["strata"][str(d["depth"])+key]
+            assert d[g] == ref["n"]
+            for m in ("P","E12"):
+                assert isclose(d[g+"_"+m][0],100*(ref["macro"]["F"]-ref["macro"][m]),abs_tol=1e-10)
+                if d["depth"] == 200:
+                    source = paired["ci_pp"][f"F-{m}:200{key}"]
+                    assert all(isclose(x,y,abs_tol=1e-10) for x,y in zip(d[g+"_"+m],source,strict=True))
+    for method,series in curve_ci.items():
+        for k, (point,_,_) in enumerate(series):
+            assert isclose(point,audit["curves"]["F"][k]-audit["curves"][method][k],abs_tol=1e-10)
+    header.extend(f"full_{d}" for d in full)
+    for row in rows[1:]:
+        row.extend(flags[row[0]] for flags in full.values())
+    write_csv(output/"questions.csv",rows)
+    figs = dict(curve_ci=curve_ci,curves=audit["curves"],breakdown=audit["breakdown"],
                 matrix=detail["matrix"],pool_size=bins,bins=detail["bins"])
     tables = {**audit["tables"], **detail["tables"]}
-    for zh in (False, True):
-        dest = output/"zh" if zh else output
-        dest.mkdir(exist_ok=True)
-        for num, data in enumerate(make_tables(tables,scores,intervals,shared,zh),1):
-            write_csv(dest/f"table{num}.csv",data)
-
     more = [i for i in questions if len(gold[i]&pools[i,"F"]) > len(gold[i]&pools[i,"P"])]
     flat = [i for i in more if recall(i,"F") <= recall(i,"P")]
     down = [i for i in flat if recall(i,"F") < recall(i,"P")]
@@ -205,12 +230,26 @@ def reconstruct(folder, paired_dir, output):
         sub = [r for r in pairs[1:] if r[2] and r[3]==expanded]
         breakdown["expanded" if expanded else "unchanged"] = dict(
             pairs=len(sub),P_only=sum(r[4:6]==[0,1] for r in sub),F_only=sum(r[4:6]==[1,0] for r in sub))
+    for zh in (False, True):
+        dest = output/"zh" if zh else output
+        dest.mkdir(exist_ok=True)
+        args = tables,scores,intervals,shared,extra,breakdown,zh
+        for num, data in enumerate(make_tables(*args),1):
+            write_csv(dest/f"table{num}.csv",data)
     by_coverage = {}
     for key in ("200gap","200all"):
         group = paired["strata"][key]
         by_coverage[key] = 100*group["multi"]/group["n"]
     counts = Counter(op for i in questions for op in ops[i,"F"])
     replays = {
+        "diagnostics":extra,
+        "short_BM25":{str(i):len(ranks[i,"E1"]) for i in questions if len(ranks[i,"E1"])<10},
+        "without_pilot":{m:100*fmean(recall(i,m) for i in questions if i not in PILOT) for m in ("F","P")},
+        "omitted_F":{kind:dict(pairs=len(s),misses=sum(d not in hits[i,"F"] for i,d in s),
+                                pct=100*fmean(d not in hits[i,"F"] for i,d in s))
+                     for kind,s in ((name,[(i,d) for i in questions for d in gold[i]&pools[i,"F"]
+                                     if (d in pools[i,"P"])==common])
+                                    for name,common in (("shared",True),("exclusive",False)))},
         "bootstrap": dict(seed=SEED,draws=REPS,clusters=len(groups)),
         "dataset": dict(questions=len(gold),pairs=sum(map(len,gold.values())),
                         single=sum(len(g)==1 for g in gold.values()),multiple=sum(len(g)>1 for g in gold.values())),
