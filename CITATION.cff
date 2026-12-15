@@ -4,7 +4,7 @@ title: "Analyzing Recall Gains and Ranking Losses Across Fixed and Agentic Pipel
 type: software
 authors:
   - name: "stard-agentic-retrieval contributors"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-15"
 repository-code: "https://github.com/hrqz007/stard-agentic-retrieval"
 license: MIT

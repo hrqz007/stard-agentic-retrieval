@@ -66,7 +66,9 @@ For precise event, evidence and repair semantics, see the [original schema docum
 
 ## Provenance and publication boundary
 
-The upstream [STARD release](https://github.com/oneal2000/STARD/tree/bae10e1f358685446c3af4b15e7b94724f83bc9e) is pinned by Git revision and by the five SHA-256 values in the protocol. [Fetch](../scripts/fetch_stard.py) retrieves corpus.jsonl, train.query.txt, dev.query.txt, qrels.train.tsv and qrels.dev.tsv. The [reference builder](../reproduction/replay/reference.py) handles the two different qrel layouts. The corpus and original consultations are not mirrored here.
+The upstream [STARD release](https://github.com/oneal2000/STARD/tree/bae10e1f358685446c3af4b15e7b94724f83bc9e) is pinned by Git revision and by the five SHA-256 values in the protocol. [Fetch](../scripts/fetch_stard.py) retrieves corpus.jsonl, train.query.txt, dev.query.txt, qrels.train.tsv and qrels.dev.tsv. The [reference builder](../reproduction/replay/reference.py) handles the two different qrel layouts. Version 1.1 also includes the [original five source files with their license](../evidence/support/STARD-source.zip). For an offline source check, extract this archive into a private directory outside the checkout, then point `--source` at that directory.
+
+The [request archive](../evidence/README.md) is separate from numerical replay. It retains 43,932 original JSON records, including error responses, generated text and fields that can be linked to the benchmark. It contains neither HTTP credentials nor a copy of the provider’s internal reasoning. A payload digest is a commitment to the request, not the request itself.
 
 The [historical archive](../archive/README.md) is a **numeric projection**. Its records are a supplement, not a second copy of the formal sample. Private receipts, consultation text, generated search strings, provider reasoning, account details and internal logs are not required for rescoring. No public identifier should be treated as a guarantee of anonymity. Keep fetched data and new private runs outside Git. Do not use the evaluation key as input to the retrieval agent.
 

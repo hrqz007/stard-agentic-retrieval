@@ -1,24 +1,25 @@
+![STARD: Chinese statute retrieval, from fixed pipelines to autonomous search. Macro recall curves for 1,543 questions.](docs/visuals/cover-en.png)
+
 <div align="center">
 
-# Analyzing Recall Gains and Ranking Losses Across Fixed and Agentic Pipelines for Chinese Statute Retrieval
-
-**STARD · 1,543 questions · 55,348 statutory articles · 2,717 annotated pairs**
-
-[中文介绍](README.zh-CN.md) &nbsp; / &nbsp; [Reproduce](docs/reproduce.md) &nbsp; / &nbsp; [Results](docs/results.md) &nbsp; / &nbsp; [Data](docs/data.md) &nbsp; / &nbsp; [Experiments](experiments/README.md) &nbsp; / &nbsp; [MIT](LICENSE)
+**[中文介绍](README.zh-CN.md) &nbsp; / &nbsp; [Quick start](#reproduce-the-results) &nbsp; / &nbsp; [Study results](docs/results.md) &nbsp; / &nbsp; [43,932 receipts](evidence/README.md) &nbsp; / &nbsp; [Download](https://github.com/hrqz007/stard-agentic-retrieval/releases/tag/v1.1.0) &nbsp; / &nbsp; [MIT](LICENSE)**
 
 </div>
+
+## Analyzing Recall Gains and Ranking Losses Across Fixed and Agentic Pipelines for Chinese Statute Retrieval
 
 A person describing a dispute rarely uses the exact wording of the relevant statute. A retrieval system can search deeper, try different terms, or let an agent decide what to look for next. **When a search finds more relevant articles, how many actually make it into the ten results a reader sees?**
 
 We compare three pipelines on the same labeled Chinese consultations. Autonomous search improves macro Recall@10 over selective search by **2.87 percentage points**. Its candidate sets offer a **6.11-point** increase in attainable recall, but **3.24 points** are lost in the final ranking. The difference is largest on questions where the original and rewritten queries fail to cover all annotated articles.
 
-> **Research artifact, not a legal advice service.** Results measure agreement with STARD annotations. This repository provides code, numeric records and analyses, not a peer-review or acceptance claim.
+**81.07% vs. 78.20%** is a top-ten comparison. At rank one, selective search leads. [See how the cutoff changes the result →](docs/results.md#2-the-metric-depends-on-how-far-the-reader-looks)
 
 ## Reproduce the results
 
 ```bash
 git clone https://github.com/hrqz007/stard-agentic-retrieval.git
 cd stard-agentic-retrieval
+git checkout v1.1.0
 python -B -S reproduce.py --out generated
 ```
 
@@ -28,13 +29,14 @@ Use CPython 3.12 or 3.13. After cloning, replay runs **offline** using only the 
 |:--|:--|
 | Check the headline numbers | `python -B -S reproduce.py --quick` |
 | Rebuild all six manuscript tables | [Full replay and source verification](docs/reproduce.md) |
+| Audit the original API attempts | `python -B -S scripts/verify_evidence.py` |
 | Read a single question's retrieval history | [Trace format and a working example](docs/data.md#inspect-one-question) |
 | Run a new search policy | [Original experiments](experiments/README.md) · [Prospective rerun](docs/reproduce.md#prospective-rerun) |
 | Continue this work with a coding agent | [Handoff and verification rules](AGENTS.md) |
 
 ## Three ways to retrieve ten articles
 
-<p align="center"><img src="figures/fig1.png" width="680" alt="Fixed retrieval fuses two ranked lists. Selective search can expand a ten-article seed. Autonomous search decides its queries, depths and stopping point."></p>
+![Flow of the fixed, selective and autonomous pipelines](docs/visuals/routes-en.png)
 
 **Fixed (E12).** Two branches address different failure modes: one reads deeper into the original and rewritten BM25 rankings; the other adds a keyword query. Each produces ten reranked articles. Reciprocal rank fusion combines the lists. The schedule is fixed, but the rerankers use a language model.
 
@@ -45,6 +47,11 @@ Use CPython 3.12 or 3.13. After cloning, replay runs **offline** using only the 
 See the [frozen protocol](reproduction/replay/protocol.json), [prompt templates](reproduction/replay/prompts) and [method lineage](experiments/README.md).
 
 ## Results at a glance
+
+![Six methods compared at ranks 5 and 10](docs/visuals/scores-en.png)
+
+<details>
+<summary><b>Exact scores, matched pairs and complete questions</b></summary>
 
 All rows use the same 1,543 questions. Recall is averaged over questions. Matched pairs count individual annotations; complete questions have **all** annotated articles in the top ten.
 
@@ -59,9 +66,11 @@ All rows use the same 1,543 questions. Recall is averaged over questions. Matche
 
 [Machine-readable results](reproduction/replay/tables/main.csv) · [Paired intervals](reproduction/replay/tables/paired.csv) · [Per-question scores](reproduction/replay/tables/per_query.csv)
 
+</details>
+
 ### Where does the gain come from?
 
-<p align="center"><img src="figures/fig3.png" width="740" alt="Changes in attainable recall, ranking loss and final recall, comparing autonomous search with selective and fixed retrieval."></p>
+![Paired differences with 95% intervals by reference coverage](docs/visuals/coverage-en.png)
 
 Compared with selective search, autonomous retrieval improves Recall@10 on **175** questions, ties on **1,265** and declines on **103**. The paired 95% bootstrap interval for the mean gain is **[1.50, 4.26] points**. The aggregate hides two different outcomes:
 
@@ -74,10 +83,26 @@ Coverage is assigned **after retrieval**, using the annotations and the two refe
 
 [Explore the five figures, loss decomposition and robustness checks →](docs/results.md)
 
+## From traces to requests
+
+![Six research phases and the number of recorded API attempts](docs/visuals/history-en.png)
+
+**One trace is not one API call.** A trace describes a policy's run on one question. A single trace can include planning, several searches, verification, ranking and retries.
+
+| Scope | Traces | Model responses | Recorded attempts |
+|:--|--:|--:|--:|
+| R · Rerank only | 1,543 | 1,543 | 1,546 |
+| P · Selective | 1,543 | 5,736 | 5,774 |
+| F · Autonomous | 1,543 | 7,910 | 8,016 |
+| **Formal E18** | **4,629** | **15,189** | **15,336** |
+
+The other **28,596** attempts document earlier development and controls. There are **43,932** original receipt files across all phases. They include failures and retries; the count is neither the number of successful requests nor the number of billable calls. [Inspect the archive and verify every request →](evidence/README.md)
+
 ## Repository guide
 
 | Directory | What it contains |
 |:--|:--|
+| [evidence/](evidence/README.md) | Archived request receipts, transmission markers, indexes and research files |
 | [reproduction/](reproduction/) | Original offline release, scoring code, checksums, predictions and traces |
 | [paper/](paper/) | Rebuild scripts for the six tables, paired intervals and plots |
 | [figures/](figures/) | Five high-resolution research figures, in reading order |
@@ -88,7 +113,7 @@ Coverage is assigned **after retrieval**, using the annotations and the two refe
 
 ## Scope and attribution
 
-This is a paired analysis on the **pooled labeled train and development questions**, not a held-out test result. The same benchmark informed development. No model was trained here. Original prompt templates are available, but private API receipts, generated search text and raw consultations are not redistributed. Public IDs remain linkable to the upstream data.
+This is a paired analysis on the **pooled labeled train and development questions**, not a held-out test result. The same benchmark informed development. No model was trained here. The original API receipt files contain model outputs and may reproduce text from the public benchmark. The archive does not include HTTP authorization headers or private chain-of-thought. Public IDs remain linkable to the upstream data.
 
 New code and original contributions are released under the [MIT License](LICENSE). STARD is a separate work by Su et al., © 2024 THUIR, distributed under its [original MIT notice](reproduction/replay/STARD-LICENSE). See the [STARD paper](https://aclanthology.org/2024.findings-emnlp.625/) and [exact dataset revision](https://github.com/oneal2000/STARD/tree/bae10e1f358685446c3af4b15e7b94724f83bc9e).
 

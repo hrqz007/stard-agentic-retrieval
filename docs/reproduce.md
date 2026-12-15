@@ -16,7 +16,7 @@ There are three different questions a replication can answer. **Replay** checks 
 ```bash
 git clone https://github.com/hrqz007/stard-agentic-retrieval.git
 cd stard-agentic-retrieval
-git checkout v1.0.0
+git checkout v1.1.0
 python --version
 python -B -S reproduce.py --quick
 ```
@@ -45,7 +45,17 @@ The output directory must **not exist**. Omit `--out generated` to verify withou
 
 Expected last line: `PASS: six manuscript tables, figure data and paired analyses match the snapshot.`
 
-## 3. Verify the original STARD judgments
+## 3. Check all original receipts and source material
+
+```bash
+python -B -S scripts/verify_evidence.py
+```
+
+This is additional to numerical replay. It compares the original JSON bytes, request markers and the file index; reconstructs the formal trace links and retry numbering; and reads every mapped research file, including deduplicated paths. No API client is used. See [evidence](../evidence/README.md).
+
+## 4. Verify the original STARD judgments
+
+Offline: extract [STARD-source.zip](../evidence/support/STARD-source.zip) to `../stard-pinned` and run the second command below. For an independent download from the upstream revision, start with an empty destination and run both commands.
 
 ```bash
 python -B -S scripts/fetch_stard.py ../stard-pinned
@@ -56,7 +66,7 @@ The downloader reads five data files, never upstream code. It checks SHA-256 bef
 
 On success the verifier prints `formal: 1543 queries, 9258 rankings, 4629 traces, 5 tables verified`. The check uses the original split-specific qrel formats, positive judgments and duplicate grouping. It does not ask a model to judge the labels.
 
-## 4. Redraw figures
+## 5. Redraw figures
 
 Use a separate Python environment for optional dependencies. From the repository root:
 
@@ -68,7 +78,9 @@ python -B -X utf8 ../paper/plots.py
 cd ..
 ```
 
-The script reads the checked-in, verified JSON objects and writes five PNGs, SVGs and previews into the working directory. The method diagram is schematic. Different fonts or rendering libraries can change image bytes; the numerical comparison is independent of typography.
+For the separate bilingual README graphics, return to the repository root and run `python -B -X utf8 scripts/readme_figures.py`. Install Noto Sans SC for the Chinese versions.
+
+The paper script reads the checked-in, verified JSON objects and writes five PNGs, SVGs and previews into the working directory. The method diagram is schematic. Different fonts or rendering libraries can change image bytes; the numerical comparison is independent of typography.
 
 ## Prospective rerun
 
@@ -108,5 +120,5 @@ The study used the alias `deepseek-flash`, thinking enabled, high reasoning effo
 | Windows encoding error | Run `python -B -S -X utf8 reproduce.py`; use a short checkout path. |
 | Provider error or interrupted paid call | Keep the private directory, review debit status, and do not delete pending markers to force retries. |
 
-**中文提示：** 复算原论文只需要前两步。第三步从上游重新核对答案；第四步用于重绘插图。只有主动加上 `--live` 并配置凭据才会在新入口调用收费模型。历史研究目录中的旧脚本不具备这一统一保护，请勿批量运行。
+**中文提示：** 复算原论文只需要前两步。第三步核对全部回执与补充材料；第四步核对原始答案；第五步重绘插图。只有主动加上 `--live` 并配置凭据才会在新入口调用收费模型。历史研究目录中的旧脚本不具备这一统一保护，请勿批量运行。
 

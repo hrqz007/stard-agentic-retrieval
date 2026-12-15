@@ -1,0 +1,116 @@
+{
+  "total": 43932,
+  "groups": {
+    "early": 11140,
+    "retrieval": 9818,
+    "gap": 4190,
+    "fusion": 3042,
+    "pilots": 406,
+    "formal": 15336
+  },
+  "states": {
+    "AssertionError": 44,
+    "RemoteDisconnected": 191,
+    "URLError": 1,
+    "ended_length": 23,
+    "http_522": 16,
+    "ok": 43657
+  },
+  "formal": {
+    "P": {
+      "traces": 1543,
+      "stages": 5728,
+      "attempts": 5774,
+      "responses": 5736,
+      "retries": 38,
+      "resubmissions": 8
+    },
+    "R": {
+      "traces": 1543,
+      "stages": 1543,
+      "attempts": 1546,
+      "responses": 1543,
+      "retries": 3,
+      "resubmissions": 0
+    },
+    "F": {
+      "traces": 1543,
+      "stages": 7858,
+      "attempts": 8016,
+      "responses": 7910,
+      "retries": 106,
+      "resubmissions": 52
+    }
+  },
+  "stages": {
+    "runs": {
+      "ok": 1235
+    },
+    "risk_agent_20261213": {
+      "AssertionError": 44,
+      "ok": 1377
+    },
+    "depth_agent_20261213": {
+      "ok": 4940
+    },
+    "complement_ei_20261213": {
+      "http_522": 1,
+      "ok": 2210
+    },
+    "joint_agent_ei_20261213": {
+      "ok": 917
+    },
+    "frozen_dev_ei_20261213": {
+      "http_522": 1,
+      "ok": 415
+    },
+    "stard_visible_1543_20261214": {
+      "RemoteDisconnected": 2,
+      "ok": 614
+    },
+    "stard_recovery_1543_20261214": {
+      "RemoteDisconnected": 52,
+      "URLError": 1,
+      "ended_length": 1,
+      "http_522": 1,
+      "ok": 9147
+    },
+    "stard_gap_1543_20261214": {
+      "RemoteDisconnected": 1,
+      "http_522": 2,
+      "ok": 4187
+    },
+    "stard_fusion_1543_20261214": {
+      "ok": 1521
+    },
+    "stard_fulljudge_1543_20261214": {
+      "ended_length": 14,
+      "ok": 1507
+    },
+    "stard_autonomous_1543_20261214": {
+      "ok": 34
+    },
+    "stard_e16_review10_20261214": {
+      "ended_length": 1,
+      "ok": 58
+    },
+    "stard_e17_paired15_20261214": {
+      "ok": 101
+    },
+    "stard_e18_e12p15_20261214": {
+      "ok": 83
+    },
+    "stard_e18r_rerank15_20261214": {
+      "ok": 15
+    },
+    "stard_e18af_15_20261214": {
+      "ok": 114
+    },
+    "stard_formal_e18prf_1543_20261214": {
+      "RemoteDisconnected": 136,
+      "ended_length": 7,
+      "http_522": 11,
+      "ok": 15182
+    }
+  }
+}
