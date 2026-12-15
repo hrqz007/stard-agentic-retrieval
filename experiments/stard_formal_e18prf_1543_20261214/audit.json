@@ -1,0 +1,92 @@
+{
+  "calls": {
+    "F": 7910,
+    "P": 5736,
+    "R": 1543
+  },
+  "digest": "b34cad56e9be289e64fc7a9593e67aa023ad86b86d9cba7838fa2c406ef3c096",
+  "identical_PR": {
+    "identical_input": 444,
+    "order_different": 387,
+    "top5_different": 172
+  },
+  "last_request": "2026-12-14T12:52:45.253744+08:00",
+  "no_signal": {
+    "F_action1": 17,
+    "F_action2": 1,
+    "F_action3": 4,
+    "F_action4": 4,
+    "F_free_rank": 1,
+    "P_rank": 1
+  },
+  "no_signal_qids": {
+    "F": [
+      39,
+      42,
+      44,
+      113,
+      135,
+      277,
+      568,
+      591,
+      630,
+      634,
+      679,
+      690,
+      696,
+      718,
+      734,
+      747,
+      799,
+      814,
+      825,
+      903,
+      919,
+      1001,
+      1069,
+      1096,
+      1120,
+      1133,
+      1410
+    ],
+    "P": [
+      990
+    ]
+  },
+  "outputs": {
+    "F_ok": 1543,
+    "P_ok": 1543,
+    "R_ok": 1543
+  },
+  "reasoning_signals": 15161,
+  "receipt_total": "148.05264146",
+  "recovered_transmissions": {
+    "F": 106,
+    "P": 38,
+    "R": 3
+  },
+  "retried_questions": 130,
+  "start": "2026-12-14T12:30:59.147532+08:00",
+  "states": {
+    "RemoteDisconnected": 136,
+    "ended_length": 7,
+    "http_522": 11,
+    "ok": 15182
+  },
+  "structural_retries": {
+    "F": 52,
+    "P": 8
+  },
+  "total_with_holds": "278.04809946",
+  "transmission_histogram": {
+    "1": 15049,
+    "2": 134,
+    "3": 5,
+    "4": 1
+  },
+  "truncated": {
+    "F": 1,
+    "P": 6
+  },
+  "unknown_upper": "28.265458"
+}

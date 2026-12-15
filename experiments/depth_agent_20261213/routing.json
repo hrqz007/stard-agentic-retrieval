@@ -1,0 +1,107 @@
+{
+  "agent_tokens": 8406902,
+  "fixed_tokens": {
+    "10": 1480624,
+    "20": 2516840,
+    "30": 3577236,
+    "50": 5680883
+  },
+  "matched_ratio": 0.9889151794561183,
+  "matched_tokens": 8313713,
+  "mixture": [
+    50,
+    50,
+    0.0
+  ],
+  "random_id": 37,
+  "range_tokens": [
+    8105919,
+    8313713
+  ],
+  "stage": [
+    {
+      "k": 10,
+      "n": 1235,
+      "signals": {
+        "FULL": 472,
+        "INVALID": 21,
+        "NONE": 54,
+        "PARTIAL": 688
+      },
+      "stopped": 472,
+      "validation": {
+        "ok": 1214,
+        "range": 21
+      },
+      "visited": 1235
+    },
+    {
+      "k": 20,
+      "n": 1235,
+      "signals": {
+        "FULL": 445,
+        "INVALID": 74,
+        "NONE": 29,
+        "PARTIAL": 687
+      },
+      "stopped": 51,
+      "validation": {
+        "ok": 1161,
+        "range": 74
+      },
+      "visited": 763
+    },
+    {
+      "k": 30,
+      "n": 1235,
+      "signals": {
+        "FULL": 456,
+        "INVALID": 107,
+        "NONE": 20,
+        "PARTIAL": 652
+      },
+      "stopped": 35,
+      "validation": {
+        "ok": 1128,
+        "range": 107
+      },
+      "visited": 712
+    },
+    {
+      "k": 50,
+      "n": 1235,
+      "signals": {
+        "FULL": 460,
+        "INVALID": 124,
+        "NONE": 13,
+        "PARTIAL": 638
+      },
+      "stopped": 677,
+      "validation": {
+        "ok": 1111,
+        "range": 124
+      },
+      "visited": 677
+    }
+  ],
+  "stops": {
+    "agent": {
+      "10": 472,
+      "20": 51,
+      "30": 35,
+      "50": 677
+    },
+    "random": {
+      "10": 472,
+      "20": 51,
+      "30": 35,
+      "50": 677
+    },
+    "rule": {
+      "10": 881,
+      "20": 46,
+      "30": 13,
+      "50": 295
+    }
+  }
+}

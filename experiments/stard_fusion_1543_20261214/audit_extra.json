@@ -1,0 +1,118 @@
+{
+  "actions": {
+    "json": 1,
+    "keep": 1144,
+    "no_choice": 22,
+    "quote": 1,
+    "swap": 375
+  },
+  "at": "2026-12-14T08:54:59.152042+08:00",
+  "cells": 16,
+  "contrasts": 28,
+  "export": "b3e2ba09dbf165569f4da6e988bc4ca818a906c247d52aa9d7c913950476c8bb",
+  "facets": {
+    "condition": 142,
+    "definition": 26,
+    "effect": 89,
+    "exception": 13,
+    "procedure": 33,
+    "relation": 72
+  },
+  "failures": [
+    [
+      697,
+      "json"
+    ],
+    [
+      734,
+      "quote"
+    ]
+  ],
+  "n": 1543,
+  "network": {
+    "bound": 74.54959039999999,
+    "carry": 72.45808615999998,
+    "count": 1521,
+    "limits": [
+      10,
+      200
+    ],
+    "network": [],
+    "reserve": 0.0,
+    "unique": 1521,
+    "unresolved": 0
+  },
+  "opportunities": {
+    "json": {
+      "added": 0,
+      "different": 0,
+      "different_gain": 0,
+      "different_lost": 0,
+      "first_available": 0,
+      "lost": 0,
+      "missed_by_choice": 0,
+      "missed_with_pass": 0,
+      "n": 1,
+      "net_up": 0,
+      "opportunity": 0
+    },
+    "keep": {
+      "added": 0,
+      "different": 0,
+      "different_gain": 0,
+      "different_lost": 0,
+      "first_available": 32,
+      "lost": 0,
+      "missed_by_choice": 0,
+      "missed_with_pass": 70,
+      "n": 1144,
+      "net_up": 0,
+      "opportunity": 70
+    },
+    "no_choice": {
+      "added": 0,
+      "different": 0,
+      "different_gain": 0,
+      "different_lost": 0,
+      "first_available": 0,
+      "lost": 0,
+      "missed_by_choice": 0,
+      "missed_with_pass": 0,
+      "n": 22,
+      "net_up": 0,
+      "opportunity": 0
+    },
+    "quote": {
+      "added": 0,
+      "different": 0,
+      "different_gain": 0,
+      "different_lost": 0,
+      "first_available": 0,
+      "lost": 0,
+      "missed_by_choice": 0,
+      "missed_with_pass": 0,
+      "n": 1,
+      "net_up": 0,
+      "opportunity": 0
+    },
+    "swap": {
+      "added": 51,
+      "different": 111,
+      "different_gain": 8,
+      "different_lost": 6,
+      "first_available": 49,
+      "lost": 7,
+      "missed_by_choice": 25,
+      "missed_with_pass": 0,
+      "n": 375,
+      "net_up": 50,
+      "opportunity": 76
+    }
+  },
+  "report": {
+    "A": "b704c00132054e708e2f3d549c90ef2bc27ab08b1afaa9d6b81e85cc1a941815",
+    "H": "e945a95d3c452b3ef3ea01289a86f6db379396c3b9e45e7758936e506bfa4135"
+  },
+  "size": 6583,
+  "source": "b194c2cd44d92fa79b4b1d1aa868ef969a1a4a16d3e12928f4ae7f6269fcbb41"
+}

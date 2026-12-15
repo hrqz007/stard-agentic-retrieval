@@ -1,0 +1,116 @@
+{
+  "at": "2026-12-14T09:19:52.963265+08:00",
+  "cells": 42,
+  "code": "cee6dae48ce32ac01f10647b608188d3a3df2fedcc375d80cdac1619fc472840",
+  "contrasts": 20,
+  "export": "f2e2efb6914ab9c4b4cb6a1e32c92a52f80e90ea239dedfff6e506e4ea308cc7",
+  "failures": [
+    [
+      19,
+      "length"
+    ],
+    [
+      123,
+      "length"
+    ],
+    [
+      136,
+      "quote"
+    ],
+    [
+      181,
+      "length"
+    ],
+    [
+      276,
+      "length"
+    ],
+    [
+      469,
+      "anchor"
+    ],
+    [
+      566,
+      "length"
+    ],
+    [
+      735,
+      "length"
+    ],
+    [
+      762,
+      "length"
+    ],
+    [
+      802,
+      "length"
+    ],
+    [
+      830,
+      "quote"
+    ],
+    [
+      851,
+      "json"
+    ],
+    [
+      864,
+      "length"
+    ],
+    [
+      924,
+      "length"
+    ],
+    [
+      960,
+      "quote"
+    ],
+    [
+      1140,
+      "length"
+    ],
+    [
+      1214,
+      "length"
+    ],
+    [
+      1359,
+      "length"
+    ],
+    [
+      1409,
+      "length"
+    ],
+    [
+      1412,
+      "choice"
+    ]
+  ],
+  "inputs": {
+    "articles": 21109,
+    "characters": 2694288,
+    "long": 6477
+  },
+  "m": 2717,
+  "main": "d65435309fc3a3e23d2d97b157be999c5496603b418f45a13cab1a740e38867f",
+  "n": 1543,
+  "network": {
+    "count": 1521,
+    "prior": 74.56,
+    "reserve": 0.0,
+    "states": {
+      "ended_length": 14,
+      "ok": 1507
+    },
+    "thinking": 1521,
+    "total": 91.29199408,
+    "transport_retries": [],
+    "unique": 1521,
+    "unresolved": 0
+  },
+  "size": 13302,
+  "valid": {
+    "same_14": 508,
+    "valid": 1501
+  }
+}

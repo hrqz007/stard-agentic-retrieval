@@ -1,0 +1,603 @@
+{
+  "labels": 12,
+  "per_case": [
+    {
+      "added_vs_12p": 0,
+      "different_vs_15": 3,
+      "first": {
+        "docs": 37,
+        "errors": 0,
+        "hits": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "missed": 0,
+        "normalized": 0,
+        "ranked": 10,
+        "read": 4,
+        "retrieved": 4,
+        "route": [
+          [
+            "original",
+            20,
+            2
+          ],
+          [
+            "read",
+            5,
+            0
+          ],
+          [
+            "keywords",
+            20,
+            2
+          ]
+        ],
+        "status": "agent",
+        "texts": 24,
+        "title_only": [],
+        "turns": 4,
+        "unread": 0
+      },
+      "fixed": {
+        "docs": 37,
+        "errors": 0,
+        "hits": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "missed": 0,
+        "normalized": 0,
+        "ranked": 10,
+        "read": 4,
+        "retrieved": 4,
+        "route": [
+          [
+            "original",
+            20,
+            2
+          ],
+          [
+            "read",
+            5,
+            0
+          ],
+          [
+            "keywords",
+            20,
+            2
+          ]
+        ],
+        "status": "agent",
+        "texts": 24,
+        "title_only": [],
+        "turns": 4,
+        "unread": 0
+      },
+      "gold": 4,
+      "lost_vs_12p": 0,
+      "qid": 586,
+      "rank": {
+        "E12P": [
+          1,
+          4,
+          8,
+          10
+        ],
+        "E15": [
+          1,
+          4,
+          8,
+          10
+        ],
+        "first": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "fixed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "added_vs_12p": 0,
+      "different_vs_15": 7,
+      "first": {
+        "docs": 37,
+        "errors": 2,
+        "hits": [],
+        "missed": 0,
+        "normalized": 0,
+        "ranked": 10,
+        "read": 1,
+        "retrieved": 1,
+        "route": [
+          [
+            "keywords",
+            20,
+            0
+          ],
+          [
+            "keywords",
+            20,
+            1
+          ],
+          [
+            "keywords",
+            20,
+            0
+          ],
+          [
+            "keywords",
+            20,
+            0
+          ]
+        ],
+        "status": "fallback:invalid",
+        "texts": 20,
+        "title_only": [],
+        "turns": 6,
+        "unread": 0
+      },
+      "fixed": {
+        "docs": 31,
+        "errors": 0,
+        "hits": [
+          1
+        ],
+        "missed": 0,
+        "normalized": 1,
+        "ranked": 10,
+        "read": 1,
+        "retrieved": 1,
+        "route": [
+          [
+            "keywords",
+            20,
+            0
+          ],
+          [
+            "keywords",
+            20,
+            1
+          ],
+          [
+            "keywords",
+            20,
+            0
+          ],
+          [
+            "read",
+            6,
+            0
+          ]
+        ],
+        "status": "agent",
+        "texts": 20,
+        "title_only": [],
+        "turns": 5,
+        "unread": 0
+      },
+      "gold": 1,
+      "lost_vs_12p": 0,
+      "qid": 515,
+      "rank": {
+        "E12P": [
+          2
+        ],
+        "E15": [
+          2
+        ],
+        "first": [],
+        "fixed": [
+          1
+        ]
+      }
+    },
+    {
+      "added_vs_12p": 0,
+      "different_vs_15": 4,
+      "first": {
+        "docs": 44,
+        "errors": 2,
+        "hits": [
+          1,
+          6
+        ],
+        "missed": 0,
+        "normalized": 0,
+        "ranked": 10,
+        "read": 5,
+        "retrieved": 5,
+        "route": [
+          [
+            "original",
+            20,
+            4
+          ],
+          [
+            "read",
+            6,
+            0
+          ],
+          [
+            "keywords",
+            20,
+            0
+          ],
+          [
+            "related",
+            20,
+            1
+          ]
+        ],
+        "status": "fallback:invalid",
+        "texts": 29,
+        "title_only": [],
+        "turns": 6,
+        "unread": 0
+      },
+      "fixed": {
+        "docs": 20,
+        "errors": 1,
+        "hits": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "missed": 1,
+        "normalized": 2,
+        "ranked": 10,
+        "read": 4,
+        "retrieved": 4,
+        "route": [
+          [
+            "original",
+            20,
+            4
+          ],
+          [
+            "read",
+            5,
+            0
+          ],
+          [
+            "read",
+            5,
+            0
+          ]
+        ],
+        "status": "agent",
+        "texts": 20,
+        "title_only": [],
+        "turns": 5,
+        "unread": 0
+      },
+      "gold": 5,
+      "lost_vs_12p": 1,
+      "qid": 950,
+      "rank": {
+        "E12P": [
+          1,
+          2,
+          3,
+          4,
+          10
+        ],
+        "E15": [
+          1,
+          2,
+          3,
+          4,
+          10
+        ],
+        "first": [
+          1,
+          6
+        ],
+        "fixed": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "added_vs_12p": 0,
+      "different_vs_15": 4,
+      "first": {
+        "docs": 37,
+        "errors": 1,
+        "hits": [
+          1
+        ],
+        "missed": 0,
+        "normalized": 0,
+        "ranked": 10,
+        "read": 1,
+        "retrieved": 1,
+        "route": [
+          [
+            "keywords",
+            20,
+            1
+          ],
+          [
+            "read",
+            6,
+            0
+          ],
+          [
+            "related",
+            20,
+            0
+          ]
+        ],
+        "status": "agent",
+        "texts": 25,
+        "title_only": [],
+        "turns": 5,
+        "unread": 0
+      },
+      "fixed": {
+        "docs": 37,
+        "errors": 1,
+        "hits": [
+          1
+        ],
+        "missed": 0,
+        "normalized": 0,
+        "ranked": 10,
+        "read": 1,
+        "retrieved": 1,
+        "route": [
+          [
+            "keywords",
+            20,
+            1
+          ],
+          [
+            "read",
+            6,
+            0
+          ],
+          [
+            "related",
+            20,
+            0
+          ]
+        ],
+        "status": "agent",
+        "texts": 25,
+        "title_only": [],
+        "turns": 5,
+        "unread": 0
+      },
+      "gold": 1,
+      "lost_vs_12p": 0,
+      "qid": 745,
+      "rank": {
+        "E12P": [
+          1
+        ],
+        "E15": [
+          1
+        ],
+        "first": [
+          1
+        ],
+        "fixed": [
+          1
+        ]
+      }
+    },
+    {
+      "added_vs_12p": 0,
+      "different_vs_15": 6,
+      "first": {
+        "docs": 78,
+        "errors": 2,
+        "hits": [
+          8
+        ],
+        "missed": 0,
+        "normalized": 0,
+        "ranked": 10,
+        "read": 1,
+        "retrieved": 1,
+        "route": [
+          [
+            "original",
+            20,
+            1
+          ],
+          [
+            "keywords",
+            50,
+            0
+          ],
+          [
+            "keywords",
+            50,
+            0
+          ]
+        ],
+        "status": "fallback:invalid",
+        "texts": 21,
+        "title_only": [
+          5,
+          7
+        ],
+        "turns": 5,
+        "unread": 0
+      },
+      "fixed": {
+        "docs": 135,
+        "errors": 1,
+        "hits": [
+          5
+        ],
+        "missed": 0,
+        "normalized": 1,
+        "ranked": 10,
+        "read": 1,
+        "retrieved": 1,
+        "route": [
+          [
+            "original",
+            20,
+            1
+          ],
+          [
+            "keywords",
+            50,
+            0
+          ],
+          [
+            "keywords",
+            50,
+            0
+          ],
+          [
+            "keywords",
+            100,
+            0
+          ]
+        ],
+        "status": "agent",
+        "texts": 29,
+        "title_only": [
+          2,
+          10
+        ],
+        "turns": 6,
+        "unread": 0
+      },
+      "gold": 1,
+      "lost_vs_12p": 0,
+      "qid": 416,
+      "rank": {
+        "E12P": [
+          1
+        ],
+        "E15": [
+          1
+        ],
+        "first": [
+          8
+        ],
+        "fixed": [
+          5
+        ]
+      }
+    }
+  ],
+  "sample": [
+    586,
+    515,
+    950,
+    745,
+    416
+  ],
+  "sources": {
+    "stard_autonomous_1543_20261214/predictions.json": "03c83b662430d2039d48ab376b09b41eae2042d7f969505adb8465bdd90bbc3b",
+    "stard_autonomous_1543_20261214/repair/predictions.json": "0aacffebed540ef8bb6874abde2d33043b51ace590bfdfd0d9da9a25e70bd65b",
+    "stard_autonomous_1543_20261214/review16.py": "74b3acb6c7b4e7137e2ce9b323f2d939b17f91f14b78de4ff1d4769dd76d5138",
+    "stard_failure_1543_20261214/cases.jsonl": "f097e3b371b734061a4b5db58779a7f182e40b3df14f0f7f92c61e5cff6eb3a0",
+    "stard_fulljudge_1543_20261214/sealed.jsonl": "7dfd7076fe938679a1fb7cf7edf31fba3b021d26d34219e6bbfc0563412bc34d",
+    "stard_fusion_1543_20261214/protected.jsonl": "ce1a0f4a4390bf1dc408f2581358c42bea4781b406188fbe72e5a393d7720efa"
+  },
+  "totals": {
+    "E12P": {
+      "1": {
+        "all_found": 2,
+        "macro_recall": 0.49000000000000005,
+        "matched": 4,
+        "questions": 4
+      },
+      "10": {
+        "all_found": 5,
+        "macro_recall": 1.0,
+        "matched": 12,
+        "questions": 5
+      },
+      "5": {
+        "all_found": 3,
+        "macro_recall": 0.86,
+        "matched": 9,
+        "questions": 5
+      }
+    },
+    "E15": {
+      "1": {
+        "all_found": 2,
+        "macro_recall": 0.49000000000000005,
+        "matched": 4,
+        "questions": 4
+      },
+      "10": {
+        "all_found": 5,
+        "macro_recall": 1.0,
+        "matched": 12,
+        "questions": 5
+      },
+      "5": {
+        "all_found": 3,
+        "macro_recall": 0.86,
+        "matched": 9,
+        "questions": 5
+      }
+    },
+    "first": {
+      "1": {
+        "all_found": 1,
+        "macro_recall": 0.29,
+        "matched": 3,
+        "questions": 3
+      },
+      "10": {
+        "all_found": 3,
+        "macro_recall": 0.6799999999999999,
+        "matched": 8,
+        "questions": 4
+      },
+      "5": {
+        "all_found": 2,
+        "macro_recall": 0.44000000000000006,
+        "matched": 6,
+        "questions": 3
+      }
+    },
+    "fixed": {
+      "1": {
+        "all_found": 2,
+        "macro_recall": 0.49000000000000005,
+        "matched": 4,
+        "questions": 4
+      },
+      "10": {
+        "all_found": 4,
+        "macro_recall": 0.96,
+        "matched": 11,
+        "questions": 5
+      },
+      "5": {
+        "all_found": 4,
+        "macro_recall": 0.96,
+        "matched": 11,
+        "questions": 5
+      }
+    }
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "expansion": {
+    "10-20": {
+      "exposed_again": 20266,
+      "hit_from_new": 101,
+      "hit_from_prior": 0,
+      "lost": 9,
+      "n": 763,
+      "new_candidates": 9653,
+      "new_labels_in_pool": 111
+    },
+    "20-30": {
+      "exposed_again": 28138,
+      "hit_from_new": 60,
+      "hit_from_prior": 8,
+      "lost": 14,
+      "n": 712,
+      "new_candidates": 9216,
+      "new_labels_in_pool": 72
+    },
+    "30-50": {
+      "exposed_again": 44440,
+      "hit_from_new": 62,
+      "hit_from_prior": 15,
+      "lost": 22,
+      "n": 677,
+      "new_candidates": 17549,
+      "new_labels_in_pool": 82
+    }
+  },
+  "paired_recall": {
+    "partial50_minus_raw50": [
+      0.015695007,
+      0.010026991,
+      0.022051282,
+      33,
+      1
+    ],
+    "raw10_minus_F": [
+      0.025935072,
+      0.018518453,
+      0.034272219,
+      51,
+      0
+    ],
+    "raw50_minus_F": [
+      0.133522672,
+      0.11671471,
+      0.150566159,
+      253,
+      5
+    ],
+    "skip_minus_raw50": [
+      -0.017991132,
+      -0.024158473,
+      -0.01217274,
+      2,
+      45
+    ]
+  },
+  "partial": {
+    "10": {
+      "gains": 0,
+      "issues": {
+        "bad_first": 0,
+        "bad_top3": 2,
+        "invalid_ids": 40,
+        "n_invalid": 21
+      },
+      "losses": 0,
+      "metrics": {
+        "cached": 0,
+        "calls": 1235,
+        "complete": 500,
+        "depth": 10,
+        "gain_10": 0,
+        "gain_F": 58,
+        "harm_10": 0,
+        "harm_F": 0,
+        "hits": 952,
+        "inputs": 1446045,
+        "invalid": 21,
+        "loss_10": 0,
+        "loss_F": 0,
+        "ms": 552.211327935,
+        "ndcg": 0.491186478,
+        "outputs": 34579,
+        "p95_ms": 774.94,
+        "recall": 0.501242432,
+        "tokens": 1480624
+      }
+    },
+    "20": {
+      "gains": 10,
+      "issues": {
+        "bad_first": 0,
+        "bad_top3": 3,
+        "invalid_ids": 157,
+        "n_invalid": 74
+      },
+      "losses": 0,
+      "metrics": {
+        "cached": 122112,
+        "calls": 1235,
+        "complete": 555,
+        "depth": 20,
+        "gain_10": 131,
+        "gain_F": 187,
+        "harm_10": 6,
+        "harm_F": 4,
+        "hits": 1077,
+        "inputs": 2482261,
+        "invalid": 74,
+        "loss_10": 6,
+        "loss_F": 4,
+        "ms": 800.186639676,
+        "ndcg": 0.526260951,
+        "outputs": 34579,
+        "p95_ms": 1471.18,
+        "recall": 0.551370958,
+        "tokens": 2516840
+      }
+    },
+    "30": {
+      "gains": 22,
+      "issues": {
+        "bad_first": 0,
+        "bad_top3": 2,
+        "invalid_ids": 229,
+        "n_invalid": 107
+      },
+      "losses": 0,
+      "metrics": {
+        "cached": 199936,
+        "calls": 1235,
+        "complete": 599,
+        "depth": 30,
+        "gain_10": 217,
+        "gain_F": 273,
+        "harm_10": 9,
+        "harm_F": 7,
+        "hits": 1159,
+        "inputs": 3542657,
+        "invalid": 107,
+        "loss_10": 10,
+        "loss_F": 8,
+        "ms": 947.969109312,
+        "ndcg": 0.557534906,
+        "outputs": 34579,
+        "p95_ms": 1792.35,
+        "recall": 0.588953376,
+        "tokens": 3577236
+      }
+    },
+    "50": {
+      "gains": 33,
+      "issues": {
+        "bad_first": 0,
+        "bad_top3": 8,
+        "invalid_ids": 260,
+        "n_invalid": 124
+      },
+      "losses": 1,
+      "metrics": {
+        "cached": 167680,
+        "calls": 1235,
+        "complete": 636,
+        "depth": 50,
+        "gain_10": 304,
+        "gain_F": 359,
+        "harm_10": 15,
+        "harm_F": 12,
+        "hits": 1241,
+        "inputs": 5646305,
+        "invalid": 124,
+        "loss_10": 15,
+        "loss_F": 12,
+        "ms": 1353.270623482,
+        "ndcg": 0.583415212,
+        "outputs": 34578,
+        "p95_ms": 2620.52,
+        "recall": 0.624525039,
+        "tokens": 5680883
+      }
+    }
+  },
+  "rank_hits": {
+    "0": {
+      "hit_at_1": 370,
+      "hit_at_10": 713,
+      "hit_at_3": 546
+    },
+    "10": {
+      "hit_at_1": 631,
+      "hit_at_10": 748,
+      "hit_at_3": 724
+    },
+    "20": {
+      "hit_at_1": 641,
+      "hit_at_10": 801,
+      "hit_at_3": 756
+    },
+    "30": {
+      "hit_at_1": 655,
+      "hit_at_10": 839,
+      "hit_at_3": 785
+    },
+    "50": {
+      "hit_at_1": 676,
+      "hit_at_10": 885,
+      "hit_at_3": 817
+    }
+  },
+  "skip": {
+    "cached": 103552,
+    "calls": 1998,
+    "complete": 590,
+    "depth": 34.712550607,
+    "final_fallback": 66,
+    "gain_10": 219,
+    "gain_F": 271,
+    "harm_10": 15,
+    "harm_F": 10,
+    "hits": 1155,
+    "inputs": 5030331,
+    "invalid": 87,
+    "loss_10": 16,
+    "loss_F": 10,
+    "ms": 1393.632186235,
+    "ndcg": 0.559304422,
+    "outputs": 55943,
+    "p95_ms": 2963.19,
+    "recall": 0.5908389,
+    "tokens": 5086274
+  },
+  "tag": "post_hoc"
+}

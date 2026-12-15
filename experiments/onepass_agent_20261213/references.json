@@ -1,0 +1,46 @@
+{
+  "mixtures": {
+    "CostOnly": {
+      "fraction": 0.4227710257471905,
+      "high": "Fixed50",
+      "low": "Fixed30",
+      "recall": 0.6039920442042893
+    },
+    "Full": {
+      "fraction": 0.45482535805674623,
+      "high": "Fixed50",
+      "low": "Fixed30",
+      "recall": 0.6051322701196101
+    },
+    "Overlap": {
+      "fraction": 0.46036478553673693,
+      "high": "Fixed50",
+      "low": "Fixed30",
+      "recall": 0.6053293167686474
+    },
+    "Rule": {
+      "fraction": 0.2571973111931769,
+      "high": "Fixed30",
+      "low": "Fixed20",
+      "recall": 0.5610370548032172
+    },
+    "Scores": {
+      "fraction": 0.4302062085511495,
+      "high": "Fixed50",
+      "low": "Fixed30",
+      "recall": 0.6042565260233567
+    },
+    "linear30_50": {
+      "fraction": 0.45482535805674623,
+      "high": "Fixed50",
+      "low": "Fixed30",
+      "recall": 0.6051322701196101
+    }
+  },
+  "random": {
+    "ge": 246,
+    "mean": 0.6020231864779004,
+    "p025": 0.5956306457336206,
+    "p975": 0.6076144514016368
+  }
+}

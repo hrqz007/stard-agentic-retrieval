@@ -1,0 +1,581 @@
+{
+  "meta": {
+    "audit_hash": {
+      "actions.jsonl": "54d6626e970e103fca99f04f4cfcbb7795bf83cabf5f6bd1054096a19a28351e",
+      "config.json": "46da008a0a08d63bd969a3473d11774a2cf32e37ed1966f5aff8cd4fbdc952da",
+      "draw.py": "f1e137f0ef7845c413f4031adedfd5002f38363bb2844f57b95a1ec79b4f3ebf",
+      "evaluate.py": "0dae197845b615c26b814ce0f5528ab6a10b901a7a0b6231ffbe70eeb84c08a9",
+      "fetch.py": "bea92a2765336fe2dc39c672b7be754b08e2cfeaf3409c881e555071821db727",
+      "manifest.json": "4403a7aa20047ed963fe263cde2dbcabcf99e5a0be96bab4b26596c58504dc2f",
+      "probe.py": "4bbd3b8ff93dad1e1a70de6081b9bcd09c33bb6c14d12f6134412ec0bbb6ea7f",
+      "proposals.jsonl": "338c9cfb152b9442dc6edcfc472f66964501f5a4b511a343459d5ed0a99c50c8",
+      "rank.py": "7c7fb83167e7f0f0843a1629b8aef0b29be8fd4082c6d0e931cabcff8b6263cd",
+      "rewrite.py": "3b95895fe32b72c28a9675b05c7a37463ad8cf6ca2159425986e608e78f1c1fe",
+      "sample.json": "f0990366ea7ffac7be9b870588390df0d0b38153632cb2cbea72ec58124b6110"
+    },
+    "cloud_seconds": [
+      0.413,
+      0.605
+    ],
+    "labels": 164,
+    "models": {
+      "deepseek-flash": 100
+    },
+    "n_queries": 100,
+    "n_unique_probes": 23,
+    "probe_ms": [
+      7.186,
+      13.952
+    ],
+    "retrieval_ms": {
+      "q": [
+        5.354,
+        17.466
+      ],
+      "qr": [
+        4.919,
+        17.27
+      ],
+      "r": [
+        4.644,
+        14.344
+      ]
+    },
+    "status": {
+      "ok": 100
+    }
+  },
+  "results": {
+    "20-100": {
+      "counts": {
+        "actual": 6,
+        "can_recover": 0,
+        "gained": 1,
+        "gained_labels": 1,
+        "lost": 1,
+        "lost_labels": 1,
+        "morethan10": 0,
+        "pair_neither": 17,
+        "pass_neither": 6,
+        "passes": 14,
+        "passes_cross_cutoff": 3,
+        "rule": 7,
+        "rule_neither": 7,
+        "single": 54,
+        "trigger": 17,
+        "veto_neither": 1,
+        "word_missing": 73
+      },
+      "delta_ci_win_loss": {
+        "F-O": [
+          0.00166667,
+          -0.01,
+          0.015,
+          1,
+          1
+        ],
+        "concat-F": [
+          -0.00333333,
+          -0.02166667,
+          0.015,
+          1,
+          2
+        ],
+        "probe-F": [
+          0.0,
+          0.0,
+          0.0,
+          0,
+          0
+        ],
+        "probe-rule": [
+          0.0,
+          0.0,
+          0.0,
+          0,
+          0
+        ],
+        "weighted-F": [
+          0.0,
+          0.0,
+          0.0,
+          0,
+          0
+        ]
+      },
+      "methods": {
+        "F": {
+          "complete": 33,
+          "harm": 0,
+          "hits": 59,
+          "ndcg": 0.33989192,
+          "recall": 0.41166667,
+          "short": 0
+        },
+        "O": {
+          "complete": 32,
+          "harm": 1,
+          "hits": 59,
+          "ndcg": 0.34710549,
+          "recall": 0.41,
+          "short": 0
+        },
+        "R": {
+          "complete": 33,
+          "harm": 4,
+          "hits": 60,
+          "ndcg": 0.32505997,
+          "recall": 0.40666667,
+          "short": 0
+        },
+        "concat": {
+          "complete": 32,
+          "harm": 2,
+          "hits": 59,
+          "ndcg": 0.34347077,
+          "recall": 0.40833333,
+          "short": 0
+        },
+        "guard": {
+          "complete": 32,
+          "harm": 1,
+          "hits": 59,
+          "ndcg": 0.34575324,
+          "recall": 0.41,
+          "short": 0
+        },
+        "probe": {
+          "complete": 33,
+          "harm": 0,
+          "hits": 59,
+          "ndcg": 0.33989192,
+          "recall": 0.41166667,
+          "short": 0
+        },
+        "rule": {
+          "complete": 33,
+          "harm": 0,
+          "hits": 59,
+          "ndcg": 0.33989192,
+          "recall": 0.41166667,
+          "short": 0
+        },
+        "weighted": {
+          "complete": 33,
+          "harm": 0,
+          "hits": 59,
+          "ndcg": 0.34197537,
+          "recall": 0.41166667,
+          "short": 0
+        }
+      },
+      "upper": {
+        "U0": 0.00333333,
+        "U1": 0.0,
+        "U_pair": 0,
+        "U_pass": 0,
+        "avoidable": 0,
+        "avoided": 0,
+        "forgone": 0
+      }
+    },
+    "60-100": {
+      "counts": {
+        "actual": 5,
+        "can_recover": 0,
+        "gained": 1,
+        "gained_labels": 1,
+        "lost": 1,
+        "lost_labels": 1,
+        "morethan10": 0,
+        "pair_neither": 20,
+        "pass_neither": 5,
+        "passes": 16,
+        "passes_cross_cutoff": 2,
+        "rule": 7,
+        "rule_neither": 7,
+        "single": 54,
+        "trigger": 20,
+        "veto_neither": 2,
+        "word_missing": 73
+      },
+      "delta_ci_win_loss": {
+        "F-O": [
+          0.00166667,
+          -0.01,
+          0.015,
+          1,
+          1
+        ],
+        "concat-F": [
+          -0.00333333,
+          -0.02166667,
+          0.015,
+          1,
+          2
+        ],
+        "probe-F": [
+          0.0,
+          0.0,
+          0.0,
+          0,
+          0
+        ],
+        "probe-rule": [
+          0.0,
+          0.0,
+          0.0,
+          0,
+          0
+        ],
+        "weighted-F": [
+          0.0,
+          0.0,
+          0.0,
+          0,
+          0
+        ]
+      },
+      "methods": {
+        "F": {
+          "complete": 33,
+          "harm": 0,
+          "hits": 59,
+          "ndcg": 0.33838456,
+          "recall": 0.41166667,
+          "short": 0
+        },
+        "O": {
+          "complete": 32,
+          "harm": 1,
+          "hits": 59,
+          "ndcg": 0.34710549,
+          "recall": 0.41,
+          "short": 0
+        },
+        "R": {
+          "complete": 33,
+          "harm": 4,
+          "hits": 60,
+          "ndcg": 0.32505997,
+          "recall": 0.40666667,
+          "short": 0
+        },
+        "concat": {
+          "complete": 32,
+          "harm": 2,
+          "hits": 59,
+          "ndcg": 0.34347077,
+          "recall": 0.40833333,
+          "short": 0
+        },
+        "guard": {
+          "complete": 32,
+          "harm": 1,
+          "hits": 59,
+          "ndcg": 0.34575324,
+          "recall": 0.41,
+          "short": 0
+        },
+        "probe": {
+          "complete": 33,
+          "harm": 0,
+          "hits": 59,
+          "ndcg": 0.33838456,
+          "recall": 0.41166667,
+          "short": 0
+        },
+        "rule": {
+          "complete": 33,
+          "harm": 0,
+          "hits": 59,
+          "ndcg": 0.33838456,
+          "recall": 0.41166667,
+          "short": 0
+        },
+        "weighted": {
+          "complete": 33,
+          "harm": 0,
+          "hits": 59,
+          "ndcg": 0.34351944,
+          "recall": 0.41166667,
+          "short": 0
+        }
+      },
+      "upper": {
+        "U0": 0.00333333,
+        "U1": 0.0,
+        "U_pair": 0,
+        "U_pass": 0,
+        "avoidable": 0,
+        "avoided": 0,
+        "forgone": 0
+      }
+    },
+    "60-200": {
+      "counts": {
+        "actual": 5,
+        "can_recover": 0,
+        "gained": 1,
+        "gained_labels": 1,
+        "lost": 1,
+        "lost_labels": 1,
+        "morethan10": 0,
+        "pair_neither": 20,
+        "pass_neither": 5,
+        "passes": 17,
+        "passes_cross_cutoff": 1,
+        "rule": 7,
+        "rule_neither": 7,
+        "single": 54,
+        "trigger": 20,
+        "veto_neither": 2,
+        "word_missing": 73
+      },
+      "delta_ci_win_loss": {
+        "F-O": [
+          0.00166667,
+          -0.01,
+          0.015,
+          1,
+          1
+        ],
+        "concat-F": [
+          -0.00333333,
+          -0.02166667,
+          0.015,
+          1,
+          2
+        ],
+        "probe-F": [
+          0.0,
+          0.0,
+          0.0,
+          0,
+          0
+        ],
+        "probe-rule": [
+          0.0,
+          0.0,
+          0.0,
+          0,
+          0
+        ],
+        "weighted-F": [
+          0.0,
+          0.0,
+          0.0,
+          0,
+          0
+        ]
+      },
+      "methods": {
+        "F": {
+          "complete": 33,
+          "harm": 0,
+          "hits": 59,
+          "ndcg": 0.33838456,
+          "recall": 0.41166667,
+          "short": 0
+        },
+        "O": {
+          "complete": 32,
+          "harm": 1,
+          "hits": 59,
+          "ndcg": 0.34710549,
+          "recall": 0.41,
+          "short": 0
+        },
+        "R": {
+          "complete": 33,
+          "harm": 4,
+          "hits": 60,
+          "ndcg": 0.32505997,
+          "recall": 0.40666667,
+          "short": 0
+        },
+        "concat": {
+          "complete": 32,
+          "harm": 2,
+          "hits": 59,
+          "ndcg": 0.34347077,
+          "recall": 0.40833333,
+          "short": 0
+        },
+        "guard": {
+          "complete": 32,
+          "harm": 1,
+          "hits": 59,
+          "ndcg": 0.34575324,
+          "recall": 0.41,
+          "short": 0
+        },
+        "probe": {
+          "complete": 33,
+          "harm": 0,
+          "hits": 59,
+          "ndcg": 0.33838456,
+          "recall": 0.41166667,
+          "short": 0
+        },
+        "rule": {
+          "complete": 33,
+          "harm": 0,
+          "hits": 59,
+          "ndcg": 0.33838456,
+          "recall": 0.41166667,
+          "short": 0
+        },
+        "weighted": {
+          "complete": 33,
+          "harm": 0,
+          "hits": 59,
+          "ndcg": 0.34351944,
+          "recall": 0.41166667,
+          "short": 0
+        }
+      },
+      "upper": {
+        "U0": 0.00333333,
+        "U1": 0.0,
+        "U_pair": 0,
+        "U_pass": 0,
+        "avoidable": 0,
+        "avoided": 0,
+        "forgone": 0
+      }
+    },
+    "60-50": {
+      "counts": {
+        "actual": 2,
+        "can_recover": 0,
+        "gained": 2,
+        "gained_labels": 2,
+        "lost": 1,
+        "lost_labels": 1,
+        "morethan10": 0,
+        "pair_neither": 17,
+        "pass_neither": 2,
+        "passes": 13,
+        "rule": 4,
+        "rule_neither": 4,
+        "single": 54,
+        "trigger": 17,
+        "veto_neither": 2,
+        "word_missing": 73
+      },
+      "delta_ci_win_loss": {
+        "F-O": [
+          0.00666667,
+          -0.00666667,
+          0.025,
+          2,
+          1
+        ],
+        "concat-F": [
+          -0.00833333,
+          -0.03,
+          0.01333333,
+          1,
+          3
+        ],
+        "probe-F": [
+          0.0,
+          0.0,
+          0.0,
+          0,
+          0
+        ],
+        "probe-rule": [
+          0.0,
+          0.0,
+          0.0,
+          0,
+          0
+        ],
+        "weighted-F": [
+          -0.005,
+          -0.015,
+          0.0,
+          0,
+          1
+        ]
+      },
+      "methods": {
+        "F": {
+          "complete": 33,
+          "harm": 0,
+          "hits": 60,
+          "ndcg": 0.34075653,
+          "recall": 0.41666667,
+          "short": 0
+        },
+        "O": {
+          "complete": 32,
+          "harm": 2,
+          "hits": 59,
+          "ndcg": 0.34710549,
+          "recall": 0.41,
+          "short": 0
+        },
+        "R": {
+          "complete": 33,
+          "harm": 5,
+          "hits": 60,
+          "ndcg": 0.32505997,
+          "recall": 0.40666667,
+          "short": 0
+        },
+        "concat": {
+          "complete": 32,
+          "harm": 3,
+          "hits": 59,
+          "ndcg": 0.34347077,
+          "recall": 0.40833333,
+          "short": 0
+        },
+        "guard": {
+          "complete": 32,
+          "harm": 2,
+          "hits": 59,
+          "ndcg": 0.34575324,
+          "recall": 0.41,
+          "short": 0
+        },
+        "probe": {
+          "complete": 33,
+          "harm": 0,
+          "hits": 60,
+          "ndcg": 0.34075653,
+          "recall": 0.41666667,
+          "short": 0
+        },
+        "rule": {
+          "complete": 33,
+          "harm": 0,
+          "hits": 60,
+          "ndcg": 0.34075653,
+          "recall": 0.41666667,
+          "short": 0
+        },
+        "weighted": {
+          "complete": 33,
+          "harm": 1,
+          "hits": 59,
+          "ndcg": 0.34351944,
+          "recall": 0.41166667,
+          "short": 0
+        }
+      },
+      "upper": {
+        "U0": 0.00333333,
+        "U1": 0.0,
+        "U_pair": 0,
+        "U_pass": 0,
+        "avoidable": 0,
+        "avoided": 0,
+        "forgone": 0
+      }
+    }
+  }
+}

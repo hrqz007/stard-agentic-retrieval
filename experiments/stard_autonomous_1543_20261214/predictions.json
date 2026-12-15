@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-14T09:50:53.486144+08:00",
+  "ledger": {
+    "digest": "179470e5e047dee54a7ef868074d84951973a1c6607f38ae3031b8a2f85266d8",
+    "n": 26,
+    "reserve": 0.0,
+    "states": {
+      "ok": 26
+    },
+    "total": 91.48910336
+  },
+  "lock": "56b247d7ad1e27eafc8fffb9fde9ad39c90c42b326d2f866b03768f1224b7dca",
+  "outcomes": {
+    "416": "2dba117d3083276eb00e9b9e219be5041e718205b49eb1d88bc8247709e9baae",
+    "515": "c9f2267001b5d8dacc5c60907b60769ba37668f49a979a7fe1b310e55f405981",
+    "586": "5b7e73fe07f60cb7dbe817422ea149f4ff06358110d85ead4896d7ea3fb20683",
+    "745": "f284524be47a6e7b31ab068da14cad93614c5c81597aba04ca5fbfe13506cebc",
+    "950": "d8fb9da81bbf49712fcb807fc6922c3a36696eb0b9aaf8a1d4f69d4e4e8bd8f4"
+  }
+}

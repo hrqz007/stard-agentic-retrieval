@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Cite this software release and the original STARD benchmark separately."
+title: "Analyzing Recall Gains and Ranking Losses Across Fixed and Agentic Pipelines for Chinese Statute Retrieval"
+type: software
+authors:
+  - name: "stard-agentic-retrieval contributors"
+version: "1.0.0"
+date-released: "2026-12-15"
+repository-code: "https://github.com/hrqz007/stard-agentic-retrieval"
+license: MIT
+keywords:
+  - statute retrieval
+  - agentic retrieval
+  - information retrieval
+  - reproducibility
+

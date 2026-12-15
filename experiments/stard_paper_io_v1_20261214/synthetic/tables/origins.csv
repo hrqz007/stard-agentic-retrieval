@@ -1,0 +1,10 @@
+qid,method,first,candidates,initial_gold,pool_gold,unseen,seen_not_selected,later_gold,later_selected,later_top5,vs_seed_new10,vs_seed_lost10,vs_seed_moved_up5,vs_seed_outside_to5,vs_seed_lost5,searches,audits,calls,repairs
+0,R,10,10,1,1,2,0,0,0,0,0,0,0,0,1,0,1,1,0
+0,P,10,21,1,2,1,0,1,1,1,1,0,0,1,0,1,2,4,0
+0,F,10,21,1,2,1,0,1,1,0,1,0,0,0,0,2,1,7,1
+1,R,10,10,1,1,0,0,0,0,0,0,0,1,0,0,0,1,1,0
+1,P,10,21,1,1,0,1,0,0,0,0,1,0,0,0,1,2,4,0
+1,F,10,21,1,1,0,1,0,0,0,0,1,0,0,0,2,1,7,1
+2,R,10,10,0,0,1,0,0,0,0,0,0,0,0,0,0,1,1,0
+2,P,10,21,0,1,0,0,1,1,1,1,0,0,1,0,1,2,4,0
+2,F,10,21,0,1,0,0,1,1,0,1,0,0,0,0,2,1,7,1

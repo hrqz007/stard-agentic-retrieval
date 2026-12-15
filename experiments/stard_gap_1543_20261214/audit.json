@@ -1,0 +1,73 @@
+{
+  "at": "2026-12-14T08:31:55.453761+08:00",
+  "cells": 42,
+  "export": "219013ba3507d24a0f49a48f6387452d4954dac1b54bc0bc0925da476b65bb3d",
+  "labels": 2717,
+  "measurements": "df868827a2c0c668ab23666088f5eae293fa7c6cfd32d3c60d94c8a721dcd59c",
+  "n": 1543,
+  "network": {
+    "carry": 64.8703858,
+    "cumulative": 72.45808615999998,
+    "estimate": 7.442074359999997,
+    "observed_delta": 2.54,
+    "open": 0,
+    "recovered": [
+      {
+        "before": [
+          "http_522"
+        ],
+        "i": 1421,
+        "last": "ok",
+        "stage": "A"
+      },
+      {
+        "before": [
+          "RemoteDisconnected"
+        ],
+        "i": 540,
+        "last": "ok",
+        "stage": "A"
+      },
+      {
+        "before": [
+          "http_522"
+        ],
+        "i": 769,
+        "last": "ok",
+        "stage": "P"
+      }
+    ],
+    "reserved": 0.145626,
+    "roles": {
+      "A": 1039,
+      "B": 74,
+      "C": 1531,
+      "P": 1543
+    },
+    "unique": 4187
+  },
+  "note": "Position indices 1-10, K T A B; qid 0-1542.",
+  "reasons": {
+    "A": {
+      "duplicate": 1,
+      "range": 149,
+      "valid": 1393
+    },
+    "B": {
+      "duplicate": 1,
+      "range": 155,
+      "valid": 1387
+    },
+    "K": {
+      "range": 145,
+      "valid": 1398
+    },
+    "T": {
+      "duplicate": 2,
+      "range": 171,
+      "valid": 1370
+    }
+  },
+  "reviewer": "ebeade2a8f733e9a6f73e09eeae0d9c2357a6aedadd89b5172e95f210f89c115",
+  "size": 9254
+}

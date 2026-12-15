@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.cache
+*.pem
+*.key
+.env*
+.venv/
+private/
+raw/
+generated/
+output/
+*.sent
+credentials*
+generated-227/
+redraw/
+

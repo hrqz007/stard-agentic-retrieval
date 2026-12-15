@@ -1,0 +1,350 @@
+{
+  "ids": [
+    586,
+    515,
+    950,
+    745,
+    416,
+    431,
+    571,
+    423,
+    1162,
+    511,
+    1277,
+    324,
+    712,
+    480,
+    1325
+  ],
+  "labels": 28,
+  "metrics": {
+    "E12P": {
+      "1": {
+        "complete": 5,
+        "hit": 9,
+        "macro": 0.40777777777777774,
+        "matched": 9
+      },
+      "10": {
+        "complete": 10,
+        "hit": 12,
+        "macro": 0.7222222222222222,
+        "matched": 22
+      },
+      "5": {
+        "complete": 7,
+        "hit": 11,
+        "macro": 0.6088888888888888,
+        "matched": 17
+      }
+    },
+    "E15": {
+      "1": {
+        "complete": 5,
+        "hit": 9,
+        "macro": 0.40777777777777774,
+        "matched": 9
+      },
+      "10": {
+        "complete": 10,
+        "hit": 12,
+        "macro": 0.7222222222222222,
+        "matched": 22
+      },
+      "5": {
+        "complete": 7,
+        "hit": 11,
+        "macro": 0.6088888888888888,
+        "matched": 17
+      }
+    },
+    "E17H": {
+      "1": {
+        "complete": 6,
+        "hit": 10,
+        "macro": 0.4744444444444444,
+        "matched": 10
+      },
+      "10": {
+        "complete": 7,
+        "hit": 11,
+        "macro": 0.6422222222222221,
+        "matched": 19
+      },
+      "5": {
+        "complete": 6,
+        "hit": 11,
+        "macro": 0.6033333333333334,
+        "matched": 17
+      }
+    },
+    "H": {
+      "1": {
+        "complete": 5,
+        "hit": 9,
+        "macro": 0.40777777777777774,
+        "matched": 9
+      },
+      "10": {
+        "complete": 7,
+        "hit": 12,
+        "macro": 0.6533333333333334,
+        "matched": 19
+      },
+      "5": {
+        "complete": 6,
+        "hit": 12,
+        "macro": 0.6366666666666667,
+        "matched": 18
+      }
+    },
+    "H_rrf": {
+      "1": {
+        "complete": 3,
+        "hit": 5,
+        "macro": 0.23555555555555555,
+        "matched": 5
+      },
+      "10": {
+        "complete": 5,
+        "hit": 9,
+        "macro": 0.4677777777777778,
+        "matched": 12
+      },
+      "5": {
+        "complete": 5,
+        "hit": 9,
+        "macro": 0.43222222222222223,
+        "matched": 10
+      }
+    },
+    "P": {
+      "1": {
+        "complete": 6,
+        "hit": 10,
+        "macro": 0.4744444444444444,
+        "matched": 10
+      },
+      "10": {
+        "complete": 10,
+        "hit": 13,
+        "macro": 0.7555555555555556,
+        "matched": 22
+      },
+      "5": {
+        "complete": 10,
+        "hit": 12,
+        "macro": 0.7222222222222222,
+        "matched": 21
+      }
+    }
+  },
+  "paired": {
+    "H-E12P": {
+      "gain": [],
+      "loss": [
+        950,
+        480,
+        1325
+      ],
+      "tie": [
+        586,
+        515,
+        745,
+        416,
+        431,
+        571,
+        423,
+        1162,
+        511,
+        1277,
+        324,
+        712
+      ]
+    },
+    "H-E17H": {
+      "gain": [
+        745,
+        511
+      ],
+      "loss": [
+        1162,
+        712
+      ],
+      "tie": [
+        586,
+        515,
+        950,
+        416,
+        431,
+        571,
+        423,
+        1277,
+        324,
+        480,
+        1325
+      ]
+    },
+    "H-H_rrf": {
+      "gain": [
+        586,
+        515,
+        950,
+        511,
+        712
+      ],
+      "loss": [],
+      "tie": [
+        745,
+        416,
+        431,
+        571,
+        423,
+        1162,
+        1277,
+        324,
+        480,
+        1325
+      ]
+    },
+    "P-E12P": {
+      "gain": [
+        1162
+      ],
+      "loss": [
+        1325
+      ],
+      "tie": [
+        586,
+        515,
+        950,
+        745,
+        416,
+        431,
+        571,
+        423,
+        511,
+        1277,
+        324,
+        712,
+        480
+      ]
+    },
+    "P-H": {
+      "gain": [
+        950,
+        1162,
+        480
+      ],
+      "loss": [],
+      "tie": [
+        586,
+        515,
+        745,
+        416,
+        431,
+        571,
+        423,
+        511,
+        1277,
+        324,
+        712,
+        1325
+      ]
+    }
+  },
+  "src": {
+    "H.json": "f522ac199042128b7dde4ab193af78000f0805a45c45b35079ec3f21261dffa0",
+    "P.json": "b773d8cab1a1c0f53d142a63f8b2279fbb42914d9922c226f2a8078f699bb2b9",
+    "cases.json": "689be3c63beeb53b462a6b06f00bebce83c0d6f291430f1ebd59a9e7f7cef696",
+    "stard_e17_paired15_20261214/FINAL.sha256": "0d9bbfbe107a843ab6b0dba601bdec626d4ad665641f6fe257b0e1adf0c7e989",
+    "stard_e18_e12p15_20261214/score18.py": "ead1414ca104cc33136049a319392a764b73796a956f813cfff96fad51e19439",
+    "stard_e18_e12p15_20261214/sealed.json": "a3b362b5c5f96ab89c7f5825f7486006ec91a414c36326cc8f64ff3740457bbb",
+    "stard_e18_e12p15_20261214/verify18.py": "9d0efe68b5b655c74a5d9d8c63d5eda481d3cd0b227ee546535c8f358bd02335",
+    "stard_failure_1543_20261214/cases.jsonl": "f097e3b371b734061a4b5db58779a7f182e40b3df14f0f7f92c61e5cff6eb3a0",
+    "stard_fulljudge_1543_20261214/sealed.jsonl": "7dfd7076fe938679a1fb7cf7edf31fba3b021d26d34219e6bbfc0563412bc34d",
+    "stard_fusion_1543_20261214/protected.jsonl": "ce1a0f4a4390bf1dc408f2581358c42bea4781b406188fbe72e5a393d7720efa"
+  },
+  "totals": {
+    "H": {
+      "added": 1,
+      "attempts": 42,
+      "changes": 94,
+      "codes": {
+        "D": 26,
+        "M": 5,
+        "W": 14
+      },
+      "corrections": 0,
+      "eligible": 18,
+      "expanded": 365,
+      "extra": 19,
+      "flagged": 19,
+      "found": 19,
+      "gains": 7,
+      "init_macro": 0.6366666666666667,
+      "losses": 0,
+      "lost": 0,
+      "missed_unflagged": 2,
+      "multi": 15,
+      "new_cases": 1,
+      "pool_macro": 0.6533333333333334,
+      "quotes": 75,
+      "resolved": 4,
+      "submitted": 15,
+      "successful": 1,
+      "swaps": {
+        "4": 2,
+        "5": 5,
+        "6": 3,
+        "7": 1,
+        "9": 4
+      },
+      "top": 150,
+      "triggered": 12,
+      "unclear": 15,
+      "used": 1
+    },
+    "P": {
+      "added": 2,
+      "attempts": 41,
+      "changes": 40,
+      "codes": {
+        "D": 25,
+        "M": 5,
+        "W": 15
+      },
+      "corrections": 0,
+      "eligible": 22,
+      "expanded": 480,
+      "extra": 20,
+      "flagged": 20,
+      "found": 24,
+      "gains": 1,
+      "init_macro": 0.7222222222222222,
+      "losses": 1,
+      "lost": 2,
+      "missed_unflagged": 0,
+      "multi": 9,
+      "new_cases": 2,
+      "pool_macro": 0.8111111111111111,
+      "quotes": 73,
+      "resolved": 5,
+      "submitted": 15,
+      "successful": 1,
+      "swaps": {
+        "0": 4,
+        "1": 2,
+        "2": 2,
+        "3": 1,
+        "4": 3,
+        "5": 1,
+        "7": 2
+      },
+      "top": 150,
+      "triggered": 11,
+      "unclear": 15,
+      "used": 1
+    }
+  }
+}

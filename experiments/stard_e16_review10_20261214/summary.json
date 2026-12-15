@@ -1,0 +1,544 @@
+{
+  "cases": [
+    {
+      "audits": 0,
+      "calls": 5,
+      "docs": 26,
+      "expanded": 0,
+      "failed": 1,
+      "full": 19,
+      "labels": 1,
+      "limited": false,
+      "n": 0,
+      "new": 0,
+      "omitted": 0,
+      "phase": "audit",
+      "pos": {
+        "E12P": [
+          1
+        ],
+        "E15": [
+          1
+        ],
+        "E16R": [],
+        "proposal": [
+          1
+        ]
+      },
+      "proposed": 1,
+      "qid": 431,
+      "quotes": 0,
+      "read": 1,
+      "reopen": 0,
+      "retries": 0,
+      "retrieved": 1,
+      "revised": false,
+      "route": [
+        "keywords:20",
+        "read:4",
+        "keywords:20"
+      ],
+      "status": "abstain:ended_length",
+      "wire": 0
+    },
+    {
+      "audits": 1,
+      "calls": 6,
+      "docs": 87,
+      "expanded": 0,
+      "failed": 0,
+      "full": 18,
+      "labels": 1,
+      "limited": false,
+      "n": 10,
+      "new": 0,
+      "omitted": 0,
+      "phase": "audit",
+      "pos": {
+        "E12P": [
+          1
+        ],
+        "E15": [
+          1
+        ],
+        "E16R": [
+          1
+        ],
+        "proposal": [
+          1
+        ]
+      },
+      "proposed": 1,
+      "qid": 571,
+      "quotes": 6,
+      "read": 1,
+      "reopen": 0,
+      "retries": 0,
+      "retrieved": 1,
+      "revised": false,
+      "route": [
+        "keywords:20",
+        "related:50",
+        "keywords:50",
+        "read:8"
+      ],
+      "status": "confirmed_with_gap",
+      "wire": 0
+    },
+    {
+      "audits": 1,
+      "calls": 8,
+      "docs": 98,
+      "expanded": 1,
+      "failed": 0,
+      "full": 36,
+      "labels": 1,
+      "limited": true,
+      "n": 10,
+      "new": 4,
+      "omitted": 0,
+      "phase": "audit",
+      "pos": {
+        "E12P": [
+          1
+        ],
+        "E15": [
+          1
+        ],
+        "E16R": [
+          1
+        ],
+        "proposal": [
+          1
+        ]
+      },
+      "proposed": 1,
+      "qid": 423,
+      "quotes": 6,
+      "read": 1,
+      "reopen": 0,
+      "retries": 1,
+      "retrieved": 1,
+      "revised": true,
+      "route": [
+        "keywords:20",
+        "keywords:50",
+        "related:50",
+        "read:10",
+        "keywords:50"
+      ],
+      "status": "confirmed_with_gap",
+      "wire": 0
+    },
+    {
+      "audits": 1,
+      "calls": 6,
+      "docs": 123,
+      "expanded": 7,
+      "failed": 0,
+      "full": 41,
+      "labels": 1,
+      "limited": false,
+      "n": 10,
+      "new": 0,
+      "omitted": 0,
+      "phase": "audit",
+      "pos": {
+        "E12P": [],
+        "E15": [],
+        "E16R": [
+          1
+        ],
+        "proposal": [
+          1
+        ]
+      },
+      "proposed": 1,
+      "qid": 1162,
+      "quotes": 6,
+      "read": 1,
+      "reopen": 0,
+      "retries": 0,
+      "retrieved": 1,
+      "revised": true,
+      "route": [
+        "original:20",
+        "keywords:50",
+        "keywords:50",
+        "related:50"
+      ],
+      "status": "confirmed_with_gap",
+      "wire": 0
+    },
+    {
+      "audits": 1,
+      "calls": 7,
+      "docs": 70,
+      "expanded": 0,
+      "failed": 0,
+      "full": 28,
+      "labels": 2,
+      "limited": false,
+      "n": 10,
+      "new": 1,
+      "omitted": 0,
+      "phase": "audit",
+      "pos": {
+        "E12P": [
+          8
+        ],
+        "E15": [
+          8
+        ],
+        "E16R": [
+          3,
+          4
+        ],
+        "proposal": [
+          6,
+          9
+        ]
+      },
+      "proposed": 1,
+      "qid": 511,
+      "quotes": 6,
+      "read": 2,
+      "reopen": 0,
+      "retries": 1,
+      "retrieved": 2,
+      "revised": true,
+      "route": [
+        "keywords:20",
+        "keywords:20",
+        "read:8",
+        "related:50"
+      ],
+      "status": "confirmed",
+      "wire": 0
+    },
+    {
+      "audits": 1,
+      "calls": 5,
+      "docs": 35,
+      "expanded": 0,
+      "failed": 0,
+      "full": 24,
+      "labels": 1,
+      "limited": false,
+      "n": 10,
+      "new": 1,
+      "omitted": 0,
+      "phase": "audit",
+      "pos": {
+        "E12P": [],
+        "E15": [],
+        "E16R": [],
+        "proposal": []
+      },
+      "proposed": 1,
+      "qid": 1277,
+      "quotes": 6,
+      "read": 0,
+      "reopen": 0,
+      "retries": 0,
+      "retrieved": 0,
+      "revised": true,
+      "route": [
+        "original:20",
+        "read:5",
+        "related:20"
+      ],
+      "status": "confirmed",
+      "wire": 0
+    },
+    {
+      "audits": 1,
+      "calls": 6,
+      "docs": 47,
+      "expanded": 0,
+      "failed": 0,
+      "full": 33,
+      "labels": 1,
+      "limited": false,
+      "n": 10,
+      "new": 0,
+      "omitted": 0,
+      "phase": "audit",
+      "pos": {
+        "E12P": [],
+        "E15": [],
+        "E16R": [],
+        "proposal": []
+      },
+      "proposed": 1,
+      "qid": 324,
+      "quotes": 6,
+      "read": 0,
+      "reopen": 0,
+      "retries": 0,
+      "retrieved": 0,
+      "revised": true,
+      "route": [
+        "original:20",
+        "related:20",
+        "keywords:20",
+        "read:12"
+      ],
+      "status": "confirmed_with_gap",
+      "wire": 0
+    },
+    {
+      "audits": 1,
+      "calls": 7,
+      "docs": 64,
+      "expanded": 1,
+      "failed": 0,
+      "full": 33,
+      "labels": 3,
+      "limited": false,
+      "n": 10,
+      "new": 0,
+      "omitted": 0,
+      "phase": "audit",
+      "pos": {
+        "E12P": [
+          1
+        ],
+        "E15": [
+          1
+        ],
+        "E16R": [
+          3
+        ],
+        "proposal": [
+          1
+        ]
+      },
+      "proposed": 1,
+      "qid": 712,
+      "quotes": 6,
+      "read": 1,
+      "reopen": 0,
+      "retries": 1,
+      "retrieved": 1,
+      "revised": true,
+      "route": [
+        "keywords:20",
+        "keywords:20",
+        "keywords:20",
+        "keywords:20"
+      ],
+      "status": "confirmed",
+      "wire": 1
+    },
+    {
+      "audits": 1,
+      "calls": 5,
+      "docs": 35,
+      "expanded": 0,
+      "failed": 0,
+      "full": 24,
+      "labels": 3,
+      "limited": false,
+      "n": 10,
+      "new": 0,
+      "omitted": 0,
+      "phase": "audit",
+      "pos": {
+        "E12P": [
+          1,
+          2,
+          4
+        ],
+        "E15": [
+          1,
+          2,
+          4
+        ],
+        "E16R": [
+          1,
+          2,
+          3
+        ],
+        "proposal": [
+          1,
+          2,
+          5
+        ]
+      },
+      "proposed": 1,
+      "qid": 480,
+      "quotes": 6,
+      "read": 3,
+      "reopen": 0,
+      "retries": 0,
+      "retrieved": 3,
+      "revised": true,
+      "route": [
+        "keywords:20",
+        "read:8",
+        "keywords:20"
+      ],
+      "status": "confirmed",
+      "wire": 0
+    },
+    {
+      "audits": 1,
+      "calls": 4,
+      "docs": 34,
+      "expanded": 0,
+      "failed": 0,
+      "full": 18,
+      "labels": 2,
+      "limited": false,
+      "n": 10,
+      "new": 0,
+      "omitted": 0,
+      "phase": "audit",
+      "pos": {
+        "E12P": [
+          5,
+          8
+        ],
+        "E15": [
+          5,
+          10
+        ],
+        "E16R": [
+          2
+        ],
+        "proposal": [
+          2
+        ]
+      },
+      "proposed": 1,
+      "qid": 1325,
+      "quotes": 6,
+      "read": 1,
+      "reopen": 0,
+      "retries": 0,
+      "retrieved": 1,
+      "revised": true,
+      "route": [
+        "original:20",
+        "keywords:20"
+      ],
+      "status": "confirmed",
+      "wire": 0
+    }
+  ],
+  "inputs": {
+    "stard_e16_review10_20261214/evaluate.py": "1c97587ac9101cfd49c3a6b13926a6fd3ff535d0fad91fae94af37575a8dfb0a",
+    "stard_e16_review10_20261214/sealed.json": "e412557843b042b1b1aee041c0fb1242d29c9abc5d4264c46c249f708de01025",
+    "stard_failure_1543_20261214/cases.jsonl": "f097e3b371b734061a4b5db58779a7f182e40b3df14f0f7f92c61e5cff6eb3a0",
+    "stard_fulljudge_1543_20261214/sealed.jsonl": "7dfd7076fe938679a1fb7cf7edf31fba3b021d26d34219e6bbfc0563412bc34d",
+    "stard_fusion_1543_20261214/protected.jsonl": "ce1a0f4a4390bf1dc408f2581358c42bea4781b406188fbe72e5a393d7720efa"
+  },
+  "metrics": {
+    "E12P": {
+      "1": {
+        "complete": 3,
+        "hit": 5,
+        "macro": 0.36666666666666664,
+        "matched": 5
+      },
+      "10": {
+        "complete": 5,
+        "hit": 7,
+        "macro": 0.5833333333333333,
+        "matched": 10
+      },
+      "5": {
+        "complete": 4,
+        "hit": 6,
+        "macro": 0.4833333333333333,
+        "matched": 8
+      }
+    },
+    "E15": {
+      "1": {
+        "complete": 3,
+        "hit": 5,
+        "macro": 0.36666666666666664,
+        "matched": 5
+      },
+      "10": {
+        "complete": 5,
+        "hit": 7,
+        "macro": 0.5833333333333333,
+        "matched": 10
+      },
+      "5": {
+        "complete": 4,
+        "hit": 6,
+        "macro": 0.4833333333333333,
+        "matched": 8
+      }
+    },
+    "E16R": {
+      "1": {
+        "complete": 3,
+        "hit": 4,
+        "macro": 0.33333333333333337,
+        "matched": 4
+      },
+      "10": {
+        "complete": 5,
+        "hit": 7,
+        "macro": 0.5833333333333333,
+        "matched": 10
+      },
+      "5": {
+        "complete": 5,
+        "hit": 7,
+        "macro": 0.5833333333333333,
+        "matched": 10
+      }
+    },
+    "proposal": {
+      "1": {
+        "complete": 4,
+        "hit": 6,
+        "macro": 0.4666666666666667,
+        "matched": 6
+      },
+      "10": {
+        "complete": 6,
+        "hit": 8,
+        "macro": 0.6833333333333333,
+        "matched": 11
+      },
+      "5": {
+        "complete": 5,
+        "hit": 7,
+        "macro": 0.5833333333333333,
+        "matched": 9
+      }
+    }
+  },
+  "states": {
+    "abstain:ended_length": 1,
+    "confirmed": 5,
+    "confirmed_with_gap": 4
+  },
+  "totals": {
+    "audits": 9,
+    "calls": 59,
+    "expanded": 9,
+    "failed": 1,
+    "labels": 16,
+    "limited": 1,
+    "n": 90,
+    "new": 6,
+    "omitted": 0,
+    "proposed": 10,
+    "quotes": 54,
+    "read": 11,
+    "reopen": 0,
+    "retries": 3,
+    "retrieved": 11,
+    "revised": 8,
+    "wire": 1
+  },
+  "trace": "3ee1d6f71547489f3e7fab3b8ab23556be18ac4e25cfda3eef19651bbefbbe0f"
+}

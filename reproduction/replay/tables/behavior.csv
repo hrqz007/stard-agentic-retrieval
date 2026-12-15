@@ -1,0 +1,4 @@
+method,invalid,limit,autonomous,fixed,first,candidates,initial_gold,pool_gold,unseen,seen_not_selected,later_gold,later_selected,later_top5,vs_seed_new10,vs_seed_lost10,vs_seed_moved_up5,vs_seed_outside_to5,vs_seed_lost5,searches,audits,calls,repairs
+P,0,0,0,1543,15430,62368,1904,2065,652,82,161,112,84,112,33,128,84,77,1975,2642,5774,8
+R,0,0,0,1543,15430,15430,1904,1904,813,0,0,0,0,0,0,144,0,65,0,1543,1546,0
+F,0,380,1163,0,75800,181554,1502,2274,443,199,772,660,540,291,120,112,207,133,5102,25,8016,52

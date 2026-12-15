@@ -1,0 +1,612 @@
+{
+  "meta": {
+    "audit_hash": {
+      "actions.jsonl": "af2084743baf3c5a59a0851e62205d7af0d52b3110da76ee4b96e961bb1efb35",
+      "config.json": "46da008a0a08d63bd969a3473d11774a2cf32e37ed1966f5aff8cd4fbdc952da",
+      "draw.py": "77656bbeebeb14b48e162956b8135303b3a13055b94083de7548133cd7ecfd45",
+      "evaluate.py": "5064b85fd156ae50c543576679806d9380c08d9e088e1a258efee6733994b699",
+      "fetch.py": "bea92a2765336fe2dc39c672b7be754b08e2cfeaf3409c881e555071821db727",
+      "manifest.json": "4403a7aa20047ed963fe263cde2dbcabcf99e5a0be96bab4b26596c58504dc2f",
+      "partition.py": "7efd5232298a267c30240afaab264c15df3302966988e0180093fc1678220ed9",
+      "probe.py": "4383b3ecdc97f7ddc33265a946d8dba1f43944b148079260273b0c5c8dd20b38",
+      "proposals.jsonl": "672a0682722d768a7f5587908656934e792b19f360052d74e2a7c95fe809a441",
+      "rank.py": "e2c4c76e81b848f10652ad02b6b112c00f5c1ad26b0fca81d16df938150e6656",
+      "replay.py": "2482941f8d6e92bcf6b5631ab2f53767953bf7129cd60ed3c2277b357c645cdf",
+      "rewrite.py": "95fd0c7c0225728623fd5ef0b679dfcab34838a33864a3772847ee431ef64235",
+      "sample.json": "babc4307f771c489cec83a1317179905aeb27dacb45373e9aedfade35cce6bbd"
+    },
+    "cloud_seconds": [
+      0.524,
+      0.842
+    ],
+    "labels": 2041,
+    "models": {
+      "deepseek-flash": 1135
+    },
+    "n_queries": 1135,
+    "n_unique_probes": 219,
+    "probe_ms": [
+      6.375,
+      14.773
+    ],
+    "retrieval_ms": {
+      "q": [
+        5.254,
+        17.368
+      ],
+      "qr": [
+        4.763,
+        16.921
+      ],
+      "r": [
+        4.293,
+        13.177
+      ]
+    },
+    "status": {
+      "ok": 1135
+    }
+  },
+  "results": {
+    "20-100": {
+      "counts": {
+        "actual": 59,
+        "can_recover": 5,
+        "gained": 48,
+        "gained_labels": 49,
+        "lost": 18,
+        "lost_labels": 19,
+        "morethan10": 1,
+        "pair_bad": 3,
+        "pair_good": 4,
+        "pair_neither": 167,
+        "pass_bad": 1,
+        "pass_good": 3,
+        "pass_neither": 55,
+        "passes": 118,
+        "passes_cross_cutoff": 22,
+        "rule": 74,
+        "rule_bad": 2,
+        "rule_good": 3,
+        "rule_neither": 69,
+        "single": 616,
+        "trigger": 174,
+        "veto_bad": 1,
+        "veto_neither": 14,
+        "word_missing": 787
+      },
+      "delta_ci_win_loss": {
+        "F-O": [
+          0.0190202,
+          0.00889728,
+          0.02944689,
+          47,
+          17
+        ],
+        "concat-F": [
+          -0.00574505,
+          -0.01484651,
+          0.00332634,
+          23,
+          33
+        ],
+        "probe-F": [
+          0.00029369,
+          -0.00220264,
+          0.00234949,
+          3,
+          1
+        ],
+        "probe-rule": [
+          0.00044053,
+          0.0,
+          0.00132159,
+          1,
+          0
+        ],
+        "weighted-F": [
+          -0.01289055,
+          -0.02126759,
+          -0.0052228,
+          9,
+          30
+        ]
+      },
+      "methods": {
+        "F": {
+          "complete": 443,
+          "harm": 0,
+          "hits": 840,
+          "ndcg": 0.38033754,
+          "recall": 0.48418332,
+          "short": 1
+        },
+        "O": {
+          "complete": 422,
+          "harm": 48,
+          "hits": 810,
+          "ndcg": 0.36592892,
+          "recall": 0.46516312,
+          "short": 3
+        },
+        "R": {
+          "complete": 439,
+          "harm": 34,
+          "hits": 833,
+          "ndcg": 0.37554902,
+          "recall": 0.47854106,
+          "short": 1
+        },
+        "concat": {
+          "complete": 435,
+          "harm": 37,
+          "hits": 831,
+          "ndcg": 0.37616762,
+          "recall": 0.47843827,
+          "short": 1
+        },
+        "guard": {
+          "complete": 429,
+          "harm": 33,
+          "hits": 818,
+          "ndcg": 0.37024375,
+          "recall": 0.47008236,
+          "short": 1
+        },
+        "probe": {
+          "complete": 442,
+          "harm": 1,
+          "hits": 842,
+          "ndcg": 0.38050415,
+          "recall": 0.48447701,
+          "short": 1
+        },
+        "rule": {
+          "complete": 442,
+          "harm": 2,
+          "hits": 841,
+          "ndcg": 0.38034153,
+          "recall": 0.48403648,
+          "short": 1
+        },
+        "weighted": {
+          "complete": 429,
+          "harm": 30,
+          "hits": 819,
+          "ndcg": 0.37047703,
+          "recall": 0.47129276,
+          "short": 1
+        }
+      },
+      "upper": {
+        "U0": 0.0094357,
+        "U1": 0.00164464,
+        "U_pair": 0.00135095,
+        "U_pass": 0.00117474,
+        "avoidable": 0.00132159,
+        "avoided": 0.00044053,
+        "forgone": 0.0
+      }
+    },
+    "60-100": {
+      "counts": {
+        "actual": 62,
+        "can_recover": 6,
+        "gained": 43,
+        "gained_labels": 43,
+        "lost": 17,
+        "lost_labels": 18,
+        "morethan10": 1,
+        "pair_bad": 3,
+        "pair_good": 4,
+        "pair_neither": 189,
+        "pass_bad": 3,
+        "pass_good": 2,
+        "pass_neither": 57,
+        "passes": 139,
+        "passes_cross_cutoff": 15,
+        "rule": 75,
+        "rule_bad": 3,
+        "rule_good": 3,
+        "rule_neither": 69,
+        "single": 616,
+        "trigger": 196,
+        "veto_good": 1,
+        "veto_neither": 12,
+        "word_missing": 787
+      },
+      "delta_ci_win_loss": {
+        "F-O": [
+          0.01575135,
+          0.00623593,
+          0.02559192,
+          42,
+          16
+        ],
+        "concat-F": [
+          -0.0024762,
+          -0.01237022,
+          0.00733065,
+          30,
+          36
+        ],
+        "probe-F": [
+          -0.00132159,
+          -0.00440529,
+          0.00132159,
+          2,
+          3
+        ],
+        "probe-rule": [
+          -0.00029369,
+          -0.00088106,
+          0.0,
+          0,
+          1
+        ],
+        "weighted-F": [
+          -0.00798196,
+          -0.01475771,
+          -0.00172016,
+          7,
+          21
+        ]
+      },
+      "methods": {
+        "F": {
+          "complete": 440,
+          "harm": 0,
+          "hits": 835,
+          "ndcg": 0.37826636,
+          "recall": 0.48091447,
+          "short": 1
+        },
+        "O": {
+          "complete": 422,
+          "harm": 43,
+          "hits": 810,
+          "ndcg": 0.36592892,
+          "recall": 0.46516312,
+          "short": 3
+        },
+        "R": {
+          "complete": 439,
+          "harm": 36,
+          "hits": 833,
+          "ndcg": 0.37554902,
+          "recall": 0.47854106,
+          "short": 1
+        },
+        "concat": {
+          "complete": 435,
+          "harm": 40,
+          "hits": 831,
+          "ndcg": 0.37616762,
+          "recall": 0.47843827,
+          "short": 1
+        },
+        "guard": {
+          "complete": 428,
+          "harm": 29,
+          "hits": 817,
+          "ndcg": 0.36992706,
+          "recall": 0.4692013,
+          "short": 1
+        },
+        "probe": {
+          "complete": 438,
+          "harm": 3,
+          "hits": 834,
+          "ndcg": 0.37791315,
+          "recall": 0.47959288,
+          "short": 1
+        },
+        "rule": {
+          "complete": 438,
+          "harm": 3,
+          "hits": 835,
+          "ndcg": 0.37803267,
+          "recall": 0.47988657,
+          "short": 1
+        },
+        "weighted": {
+          "complete": 431,
+          "harm": 21,
+          "hits": 821,
+          "ndcg": 0.37095006,
+          "recall": 0.47293251,
+          "short": 1
+        }
+      },
+      "upper": {
+        "U0": 0.00899518,
+        "U1": 0.0025257,
+        "U_pair": 0.00135095,
+        "U_pass": 0.00088106,
+        "avoidable": 0.00220264,
+        "avoided": 0.0,
+        "forgone": 0.00029369
+      }
+    },
+    "60-200": {
+      "counts": {
+        "actual": 63,
+        "can_recover": 6,
+        "gained": 42,
+        "gained_labels": 42,
+        "lost": 17,
+        "lost_labels": 18,
+        "morethan10": 1,
+        "pair_bad": 3,
+        "pair_good": 5,
+        "pair_neither": 188,
+        "pass_bad": 3,
+        "pass_good": 2,
+        "pass_neither": 58,
+        "passes": 142,
+        "passes_cross_cutoff": 11,
+        "rule": 77,
+        "rule_bad": 3,
+        "rule_good": 3,
+        "rule_neither": 71,
+        "single": 616,
+        "trigger": 196,
+        "veto_good": 1,
+        "veto_neither": 13,
+        "word_missing": 787
+      },
+      "delta_ci_win_loss": {
+        "F-O": [
+          0.01487029,
+          0.00550661,
+          0.02455003,
+          41,
+          16
+        ],
+        "concat-F": [
+          -0.00159515,
+          -0.01144201,
+          0.00846864,
+          31,
+          36
+        ],
+        "probe-F": [
+          -0.00132159,
+          -0.00440529,
+          0.00132159,
+          2,
+          3
+        ],
+        "probe-rule": [
+          -0.00029369,
+          -0.00088106,
+          0.0,
+          0,
+          1
+        ],
+        "weighted-F": [
+          -0.00651353,
+          -0.01306902,
+          -0.00027271,
+          8,
+          20
+        ]
+      },
+      "methods": {
+        "F": {
+          "complete": 439,
+          "harm": 0,
+          "hits": 834,
+          "ndcg": 0.37797267,
+          "recall": 0.48003341,
+          "short": 1
+        },
+        "O": {
+          "complete": 422,
+          "harm": 42,
+          "hits": 810,
+          "ndcg": 0.36592892,
+          "recall": 0.46516312,
+          "short": 3
+        },
+        "R": {
+          "complete": 439,
+          "harm": 36,
+          "hits": 833,
+          "ndcg": 0.37554902,
+          "recall": 0.47854106,
+          "short": 1
+        },
+        "concat": {
+          "complete": 435,
+          "harm": 40,
+          "hits": 831,
+          "ndcg": 0.37616762,
+          "recall": 0.47843827,
+          "short": 1
+        },
+        "guard": {
+          "complete": 428,
+          "harm": 28,
+          "hits": 817,
+          "ndcg": 0.36992706,
+          "recall": 0.4692013,
+          "short": 1
+        },
+        "probe": {
+          "complete": 437,
+          "harm": 3,
+          "hits": 833,
+          "ndcg": 0.37761947,
+          "recall": 0.47871183,
+          "short": 1
+        },
+        "rule": {
+          "complete": 437,
+          "harm": 3,
+          "hits": 834,
+          "ndcg": 0.37773898,
+          "recall": 0.47900551,
+          "short": 1
+        },
+        "weighted": {
+          "complete": 431,
+          "harm": 20,
+          "hits": 823,
+          "ndcg": 0.37110362,
+          "recall": 0.47351988,
+          "short": 1
+        }
+      },
+      "upper": {
+        "U0": 0.00899518,
+        "U1": 0.0025257,
+        "U_pair": 0.00164464,
+        "U_pass": 0.00088106,
+        "avoidable": 0.00220264,
+        "avoided": 0.0,
+        "forgone": 0.00029369
+      }
+    },
+    "60-50": {
+      "counts": {
+        "actual": 44,
+        "can_recover": 6,
+        "gained": 41,
+        "gained_labels": 41,
+        "lost": 17,
+        "lost_labels": 18,
+        "morethan10": 1,
+        "pair_bad": 1,
+        "pair_good": 4,
+        "pair_neither": 180,
+        "pass_bad": 1,
+        "pass_good": 1,
+        "pass_neither": 42,
+        "passes": 126,
+        "passes_cross_cutoff": 12,
+        "rule": 57,
+        "rule_bad": 1,
+        "rule_good": 2,
+        "rule_neither": 54,
+        "single": 616,
+        "trigger": 185,
+        "veto_good": 1,
+        "veto_neither": 12,
+        "word_missing": 787
+      },
+      "delta_ci_win_loss": {
+        "F-O": [
+          0.01487029,
+          0.00534648,
+          0.02461716,
+          40,
+          16
+        ],
+        "concat-F": [
+          -0.00159515,
+          -0.01116845,
+          0.00797007,
+          29,
+          33
+        ],
+        "probe-F": [
+          -0.00044053,
+          -0.00264317,
+          0.00132159,
+          1,
+          1
+        ],
+        "probe-rule": [
+          -0.00029369,
+          -0.00088106,
+          0.0,
+          0,
+          1
+        ],
+        "weighted-F": [
+          -0.00761485,
+          -0.01424376,
+          -0.00146843,
+          5,
+          18
+        ]
+      },
+      "methods": {
+        "F": {
+          "complete": 440,
+          "harm": 0,
+          "hits": 833,
+          "ndcg": 0.3780903,
+          "recall": 0.48003341,
+          "short": 1
+        },
+        "O": {
+          "complete": 422,
+          "harm": 41,
+          "hits": 810,
+          "ndcg": 0.36592892,
+          "recall": 0.46516312,
+          "short": 3
+        },
+        "R": {
+          "complete": 439,
+          "harm": 35,
+          "hits": 833,
+          "ndcg": 0.37554902,
+          "recall": 0.47854106,
+          "short": 1
+        },
+        "concat": {
+          "complete": 435,
+          "harm": 37,
+          "hits": 831,
+          "ndcg": 0.37616762,
+          "recall": 0.47843827,
+          "short": 1
+        },
+        "guard": {
+          "complete": 427,
+          "harm": 28,
+          "hits": 816,
+          "ndcg": 0.36966183,
+          "recall": 0.46832025,
+          "short": 1
+        },
+        "probe": {
+          "complete": 439,
+          "harm": 1,
+          "hits": 833,
+          "ndcg": 0.37799177,
+          "recall": 0.47959288,
+          "short": 1
+        },
+        "rule": {
+          "complete": 439,
+          "harm": 1,
+          "hits": 834,
+          "ndcg": 0.37811129,
+          "recall": 0.47988657,
+          "short": 1
+        },
+        "weighted": {
+          "complete": 431,
+          "harm": 18,
+          "hits": 820,
+          "ndcg": 0.3708393,
+          "recall": 0.47241856,
+          "short": 1
+        }
+      },
+      "upper": {
+        "U0": 0.00899518,
+        "U1": 0.0025257,
+        "U_pair": 0.00135095,
+        "U_pass": 0.00088106,
+        "avoidable": 0.00088106,
+        "avoided": 0.0,
+        "forgone": 0.00029369
+      }
+    }
+  }
+}

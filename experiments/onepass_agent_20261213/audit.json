@@ -1,0 +1,57 @@
+{
+  "diagnostics": {
+    "CostOnly": {
+      "empty_pool": 343,
+      "empty_pool_zero": 26,
+      "gain_macro": 0.0014657043947661798,
+      "inside_macro": 3.520506953001232e-05,
+      "missing_inside": 1,
+      "missing_outside": 53,
+      "outside_macro": 0.019538310659592113,
+      "pool_ceiling": 0.6199393550766514,
+      "some_in_pool_zero": 0
+    },
+    "Fixed30": {
+      "empty_pool": 370,
+      "empty_pool_zero": 52,
+      "gain_macro": 0.0065206494497112326,
+      "inside_macro": 0.0012497799683154373,
+      "missing_inside": 5,
+      "missing_outside": 100,
+      "outside_macro": 0.0408425327532879,
+      "pool_ceiling": 0.5973530817009046,
+      "some_in_pool_zero": 2
+    },
+    "Full": {
+      "both": 21,
+      "empty_pool": 344,
+      "empty_pool_zero": 28,
+      "gain_macro": 0.000825642702072908,
+      "inside_macro": 0.0005750161356568679,
+      "missing_inside": 3,
+      "missing_outside": 52,
+      "outside_macro": 0.022698133293098954,
+      "pool_ceiling": 0.6165231221867343,
+      "q_only": 14,
+      "r_only": 17,
+      "some_in_pool_zero": 0
+    },
+    "Random": {
+      "empty_pool": 349,
+      "empty_pool_zero": 32,
+      "gain_macro": 0.002537112010796221,
+      "inside_macro": 0.0005398110661268556,
+      "missing_inside": 2,
+      "missing_outside": 62,
+      "outside_macro": 0.02527183342972815,
+      "pool_ceiling": 0.6147808484421725,
+      "some_in_pool_zero": 0
+    }
+  },
+  "groups": 1230,
+  "matching": 500,
+  "max_gap": 905,
+  "n": 1235,
+  "policies": 14,
+  "rankings": 4940
+}
